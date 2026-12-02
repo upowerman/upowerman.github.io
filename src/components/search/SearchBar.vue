@@ -115,6 +115,10 @@ import SiteIcon from '../common/SiteIcon.vue'
 import { toolPath } from '../../utils/tool-routes'
 import type { SearchEngineType, NavItem, ToolItem } from '../../types'
 
+const props = defineProps<{
+  disableCmdK?: boolean
+}>()
+
 const store = useAppStore()
 const query = ref('')
 const isFocused = ref(false)
@@ -132,8 +136,8 @@ function onGlobalKeydown(e: KeyboardEvent) {
   const activeEl = document.activeElement
   const isInput = activeEl instanceof HTMLInputElement || activeEl instanceof HTMLTextAreaElement || (activeEl as HTMLElement)?.isContentEditable
 
-  // ⌘K 或 Ctrl+K 全局任意处唤醒并聚焦
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+  // ⌘K 或 Ctrl+K 全局任意处唤醒并聚焦（若由外层接管命令面板则跳过）
+  if (!props.disableCmdK && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     inputRef.value?.focus()
     inputRef.value?.select()

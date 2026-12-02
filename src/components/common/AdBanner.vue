@@ -1,5 +1,10 @@
 <template>
-  <div class="ad-banner-container w-full min-h-[90px] flex items-center justify-center overflow-hidden my-6">
+  <div
+    :class="[
+      'ad-banner-container w-full flex items-center justify-center overflow-hidden',
+      adSlot || isDev ? 'min-h-[90px] my-6' : '!my-0 h-0'
+    ]"
+  >
     <!-- 真实广告单元（当配置了 adSlot 时渲染） -->
     <ins
       v-if="adSlot"

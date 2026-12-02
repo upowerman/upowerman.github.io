@@ -5,6 +5,9 @@ import { defaultNavCategories } from '../data/nav-categories'
 import { defaultToolsRegistry } from '../data/tools-registry'
 import { toolPath } from '../utils/tool-routes'
 
+const VALID_TABS: readonly ViewTabType[] = ['all', 'nav', 'tools', 'pinned']
+const VALID_ENGINES: readonly SearchEngineType[] = ['google', 'baidu', 'github', 'bing']
+
 export const useAppStore = defineStore('app', () => {
   // 主题管理
   const isDark = useDark()
@@ -19,12 +22,30 @@ export const useAppStore = defineStore('app', () => {
   const searchEngine = useLocalStorage<SearchEngineType>('devhub_search_engine', 'google')
   const activeTab = useLocalStorage<ViewTabType>('devhub_active_tab', 'all')
 
+  // 对 localStorage 中的异常或损坏值做防御性校准
+  if (!VALID_TABS.includes(activeTab.value)) {
+    activeTab.value = 'all'
+  }
+  if (!VALID_ENGINES.includes(searchEngine.value)) {
+    searchEngine.value = 'google'
+  }
+  if (!Array.isArray(pinnedIds.value)) {
+    pinnedIds.value = [...defaultPinned]
+  }
+  if (!Array.isArray(customLinks.value)) {
+    customLinks.value = []
+  }
+
   // 辅助方法
   function isPinned(id: string): boolean {
-    return pinnedIds.value.includes(id)
+    return Array.isArray(pinnedIds.value) && pinnedIds.value.includes(id)
   }
 
   function togglePin(id: string) {
+    if (!Array.isArray(pinnedIds.value)) {
+      pinnedIds.value = [id]
+      return
+    }
     if (isPinned(id)) {
       pinnedIds.value = pinnedIds.value.filter(item => item !== id)
     } else {
@@ -33,19 +54,31 @@ export const useAppStore = defineStore('app', () => {
   }
 
   function addCustomLink(link: NavItem) {
+    if (!Array.isArray(customLinks.value)) {
+      customLinks.value = [link]
+      return
+    }
     customLinks.value.push(link)
   }
 
   function removeCustomLink(id: string) {
+    if (!Array.isArray(customLinks.value)) {
+      customLinks.value = []
+      return
+    }
     customLinks.value = customLinks.value.filter(item => item.id !== id)
   }
 
   function setSearchEngine(engine: SearchEngineType) {
-    searchEngine.value = engine
+    if (VALID_ENGINES.includes(engine)) {
+      searchEngine.value = engine
+    }
   }
 
   function setActiveTab(tab: ViewTabType) {
-    activeTab.value = tab
+    if (VALID_TABS.includes(tab)) {
+      activeTab.value = tab
+    }
   }
 
   function navigateToTool(toolId: string) {

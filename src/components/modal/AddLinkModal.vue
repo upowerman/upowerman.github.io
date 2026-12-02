@@ -82,6 +82,7 @@ import { ref, toRef } from 'vue'
 import { X } from 'lucide-vue-next'
 import { useAppStore } from '../../stores/useAppStore'
 import { useModal } from '../../composables/useModal'
+import { useToast } from '../../composables/useToast'
 
 const props = defineProps<{
   isOpen: boolean
@@ -94,6 +95,7 @@ const emit = defineEmits<{
 const { panelRef } = useModal(toRef(props, 'isOpen'), () => emit('close'))
 
 const store = useAppStore()
+const { show } = useToast()
 
 const form = ref({
   name: '',
@@ -119,6 +121,7 @@ function handleSubmit() {
   }
   store.addCustomLink(newLink)
   store.togglePin(id)
+  show(`已添加并置顶书签：${newLink.name}`, 'success')
   close()
 }
 </script>
