@@ -1,10 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import AdBanner from '../src/components/common/AdBanner.vue'
-
-const ROOT = join(__dirname, '..')
 
 function mountBanner(props: Record<string, any> = {}) {
   const host = document.createElement('div')
@@ -41,15 +37,5 @@ describe('AdBanner.vue Component', () => {
     expect(ins?.getAttribute('data-ad-client')).toBe('ca-pub-8846399986169251')
     expect(pushSpy).toHaveBeenCalled()
     unmount()
-  })
-
-  it('ToolPage.vue imports and includes AdBanner component', () => {
-    const content = readFileSync(join(ROOT, 'src', 'ToolPage.vue'), 'utf-8')
-    expect(content).toContain('AdBanner')
-  })
-
-  it('App.vue imports and includes AdBanner component', () => {
-    const content = readFileSync(join(ROOT, 'src', 'App.vue'), 'utf-8')
-    expect(content).toContain('AdBanner')
   })
 })

@@ -1,5 +1,5 @@
 <template>
-  <div class="group relative flex items-start space-x-3 p-3.5 bg-white dark:bg-slate-900/80 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 dark:hover:border-primary-500/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+  <div class="group relative flex items-start space-x-3 p-3.5 bento-card bento-card-interactive rounded-xl">
     <SiteIcon :name="item.name" :url="item.url" :icon="item.icon" />
     <div class="flex-1 min-w-0 pr-12">
       <div class="flex items-center space-x-1.5">

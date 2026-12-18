@@ -168,6 +168,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'close'): void
+  (e: 'open-tool', toolId: string): void
 }>()
 
 const store = useAppStore()
@@ -353,7 +354,7 @@ function moveSelection(dir: 1 | -1) {
 function executeEntry(entry: PaletteEntry) {
   close()
   if (entry.kind === 'tool' && entry.id) {
-    store.navigateToTool(entry.id)
+    emit('open-tool', entry.id)
     return
   }
   if (entry.url) {

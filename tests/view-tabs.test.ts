@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import App from '../src/App.vue'
@@ -19,88 +19,30 @@ function mountHome() {
   }
 }
 
-describe('DevHub redesigned layout & interactive views', () => {
-  let scrollToSpy: { mockRestore: () => void } | undefined
-  let scrollToMock: ReturnType<typeof vi.fn>
-
+describe('DevHub Modern Bento dashboard & interactive drawers', () => {
   beforeEach(() => {
     localStorage.clear()
     document.body.innerHTML = ''
     window.location.hash = ''
-    scrollToMock = vi.fn()
-    scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(scrollToMock as unknown as typeof window.scrollTo)
   })
 
-  afterEach(() => {
-    scrollToSpy?.mockRestore()
-  })
-
-  it('renders dashboard with Hero, 10 initial tools (expandable to 14), nav sections, and header badges', async () => {
+  it('renders Bento widgets, all 14 tools, pinned section, and bookmarks section', () => {
     const { host, unmount } = mountHome()
     const store = useAppStore()
 
-    expect(host.querySelector('#view-tab-all')?.getAttribute('aria-selected')).toBe('true')
-    expect(host.querySelector('#view-tab-tools')?.textContent).toContain(String(store.defaultToolsRegistry.length))
-    expect(host.textContent).toContain('Hello, Developer.')
+    expect(host.textContent).toContain('实时时间戳')
+    expect(host.textContent).toContain('极速 UUID')
+    expect(host.textContent).toContain('快捷取色')
     expect(host.querySelector('#tools')).toBeTruthy()
-    expect(host.querySelectorAll('#tools h4').length).toBe(10)
-    expect(host.querySelector('#ai')).toBeTruthy()
-
-    const toggleBtn = host.querySelector('#toggle-all-tools-btn') as HTMLButtonElement
-    expect(toggleBtn).toBeTruthy()
-    toggleBtn.click()
-    await nextTick()
     expect(host.querySelectorAll('#tools h4').length).toBe(store.defaultToolsRegistry.length)
+    expect(host.querySelector('#pinned-bento')).toBeTruthy()
+    expect(host.querySelector('#bookmarks-bento')).toBeTruthy()
     unmount()
   })
 
-  it('switches cleanly across all 4 tabs and resets scroll position', async () => {
-    const { host, unmount } = mountHome()
-
-    // 1. 开发工具箱
-    const toolsBtn = host.querySelector('#view-tab-tools') as HTMLButtonElement
-    toolsBtn.click()
-    await nextTick()
-    expect(toolsBtn.getAttribute('aria-selected')).toBe('true')
-    expect(host.textContent).not.toContain('Hello, Developer.')
-    expect(host.querySelector('#tools')).toBeTruthy()
-    expect(host.querySelector('#ai')).toBeNull()
-    expect(scrollToMock).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
-
-    // 2. 资源导航
-    const navBtn = host.querySelector('#view-tab-nav') as HTMLButtonElement
-    navBtn.click()
-    await nextTick()
-    expect(navBtn.getAttribute('aria-selected')).toBe('true')
-    expect(host.textContent).not.toContain('Hello, Developer.')
-    expect(host.querySelector('#tools')).toBeNull()
-    expect(host.querySelector('#ai')).toBeTruthy()
-
-    // 3. 我的收藏
-    const pinnedBtn = host.querySelector('#view-tab-pinned') as HTMLButtonElement
-    pinnedBtn.click()
-    await nextTick()
-    expect(pinnedBtn.getAttribute('aria-selected')).toBe('true')
-    expect(host.textContent).toContain('我的收藏')
-    expect(host.querySelector('#tools')).toBeNull()
-    expect(host.querySelector('#ai')).toBeNull()
-
-    // 4. 切回综合看板
-    const allBtn = host.querySelector('#view-tab-all') as HTMLButtonElement
-    allBtn.click()
-    await nextTick()
-    expect(allBtn.getAttribute('aria-selected')).toBe('true')
-    expect(host.textContent).toContain('Hello, Developer.')
-    expect(host.querySelector('#tools')).toBeTruthy()
-    expect(host.querySelector('#ai')).toBeTruthy()
-    unmount()
-  })
-
-  it('supports category group filtering, search filtering, and tool pinning inside "tools" tab', async () => {
+  it('supports category group filtering, search filtering, and tool pinning', async () => {
     const { host, unmount } = mountHome()
     const store = useAppStore()
-    ;(host.querySelector('#view-tab-tools') as HTMLButtonElement).click()
-    await nextTick()
 
     // 分组筛选：编解码与安全（jwt, codec, aes）
     const cryptoGroupBtn = host.querySelector('[data-tool-group="crypto"]') as HTMLButtonElement
@@ -130,61 +72,45 @@ describe('DevHub redesigned layout & interactive views', () => {
     unmount()
   })
 
-  it('supports category pills and keyword filtering inside "nav" tab', async () => {
+  it('opens ToolDrawer when clicking a tool card and closes on Escape', async () => {
     const { host, unmount } = mountHome()
-    ;(host.querySelector('#view-tab-nav') as HTMLButtonElement).click()
+
+    const jsonLink = host.querySelector('a[aria-label="使用 JSON 实验室"]') as HTMLAnchorElement
+    expect(jsonLink).toBeTruthy()
+    jsonLink.click()
     await nextTick()
 
-    // 仅筛选前端与跨端
-    const feBtn = host.querySelector('[data-nav-category="frontend"]') as HTMLButtonElement
-    feBtn.click()
-    await nextTick()
-    expect(host.querySelector('#frontend')).toBeTruthy()
-    expect(host.querySelector('#ai')).toBeNull()
+    const drawer = document.body.querySelector('#tool-workbench-drawer')
+    expect(drawer).toBeTruthy()
+    expect(drawer?.textContent).toContain('JSON 实验室')
 
-    // 关键词搜索过滤
-    const navInput = host.querySelector('#nav-filter-input') as HTMLInputElement
-    navInput.value = 'Tailwind'
-    navInput.dispatchEvent(new Event('input'))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
     await nextTick()
-    expect(host.textContent).toContain('Tailwind CSS')
-    expect(host.textContent).not.toContain('TypeScript')
+    expect(document.body.querySelector('#tool-workbench-drawer')).toBeNull()
     unmount()
   })
 
-  it('supports type segmentation and empty state guidance inside "pinned" tab', async () => {
+  it('opens BookmarksDrawer from header trigger and closes on Escape', async () => {
     const { host, unmount } = mountHome()
-    const store = useAppStore()
-    ;(host.querySelector('#view-tab-pinned') as HTMLButtonElement).click()
+
+    const trigger = host.querySelector('#header-bookmarks-trigger') as HTMLButtonElement
+    expect(trigger).toBeTruthy()
+    trigger.click()
     await nextTick()
 
-    // 默认包含 tool-json, tool-timestamp 等 2 个工具与 4 个网站
-    const onlyToolsBtn = host.querySelector('[data-pinned-filter="tool"]') as HTMLButtonElement
-    onlyToolsBtn.click()
-    await nextTick()
-    expect(host.textContent).toContain('JSON 实验室')
-    expect(host.textContent).not.toContain('DeepSeek')
+    const drawer = document.body.querySelector('#bookmarks-drawer')
+    expect(drawer).toBeTruthy()
+    expect(drawer?.textContent).toContain('精选技术书签库')
 
-    const onlyNavBtn = host.querySelector('[data-pinned-filter="nav"]') as HTMLButtonElement
-    onlyNavBtn.click()
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
     await nextTick()
-    expect(host.textContent).toContain('DeepSeek')
-    expect(host.textContent).not.toContain('JSON 实验室')
-
-    // 清空收藏后展示空态与快捷引导按钮
-    store.pinnedIds = []
-    await nextTick()
-    expect(host.textContent).toContain('暂无置顶收藏项')
-    expect(host.textContent).toContain('浏览开发工具箱')
+    expect(document.body.querySelector('#bookmarks-drawer')).toBeNull()
     unmount()
   })
 
-  it('opens Command Palette via header trigger or Cmd+K on any tab, filters items, and closes on Escape', async () => {
+  it('opens Command Palette via header trigger or Cmd+K and opens tool drawer on selection', async () => {
     const { host, unmount } = mountHome()
-    ;(host.querySelector('#view-tab-nav') as HTMLButtonElement).click()
-    await nextTick()
 
-    // 点击顶部搜索触发器打开命令面板
     const trigger = host.querySelector('#header-search-trigger') as HTMLButtonElement
     trigger.click()
     await nextTick()
@@ -197,12 +123,15 @@ describe('DevHub redesigned layout & interactive views', () => {
     await nextTick()
     expect(dialog!.textContent).toContain('Cron 表达式工具')
 
-    // Escape 关闭
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
+    // 回车直接打开对应工具抽屉
+    paletteInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }))
     await nextTick()
     expect(host.querySelector('[aria-label="全局快速搜索命令面板"]')).toBeNull()
+    expect(document.body.querySelector('#tool-workbench-drawer')?.textContent).toContain('Cron 表达式工具')
 
-    // Cmd+K 再次唤起
+    // 关闭抽屉后，Cmd+K 再次唤起命令面板
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
+    await nextTick()
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, cancelable: true }))
     await nextTick()
     dialog = host.querySelector('[aria-label="全局快速搜索命令面板"]')
@@ -223,7 +152,7 @@ describe('DevHub redesigned layout & interactive views', () => {
     expect(store.pinnedIds.length).toBeGreaterThan(0)
     expect(Array.isArray(store.customLinks)).toBe(true)
     expect(host.querySelector('#tools')).toBeTruthy()
-    expect(host.querySelector('#ai')).toBeTruthy()
+    expect(host.querySelector('#bookmarks-bento')).toBeTruthy()
     unmount()
   })
 })

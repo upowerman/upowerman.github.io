@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors selection:bg-primary-500 selection:text-white">
+  <div class="min-h-screen flex flex-col bg-[#f4f3ee] dark:bg-[#0e0f12] text-zinc-800 dark:text-zinc-100 transition-colors selection:bg-emerald-500 selection:text-white">
     <AppHeader tool-mode />
 
     <main
@@ -38,7 +38,7 @@
       </p>
 
       <!-- 工具主体(首屏可见) -->
-      <div v-if="toolComponent" class="mt-6 p-4 md:p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div v-if="toolComponent" class="mt-6 p-4 md:p-6 bento-card rounded-2xl">
         <div class="flex items-center space-x-3 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div class="p-2 rounded-xl bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400">
             <component :is="activeIcon" class="w-5 h-5" />
@@ -51,11 +51,8 @@
         <component :is="toolComponent" />
       </div>
 
-      <!-- 广告展示位（工具主卡片与下方速查表之间，保障高可见度同时避免误触） -->
-      <AdBanner />
-
       <!-- 附加速查表 -->
-      <section v-if="content.extra" class="mt-10 p-4 md:p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+      <section v-if="content.extra" class="mt-8 p-4 md:p-6 bento-card rounded-2xl">
         <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">{{ content.extra.title }}</h2>
         <div class="overflow-x-auto -mx-1 px-1">
           <table class="w-full text-left text-xs md:text-sm border-collapse">
@@ -154,7 +151,6 @@ import {
 } from 'lucide-vue-next'
 import AppHeader from './components/layout/AppHeader.vue'
 import AppFooter from './components/layout/AppFooter.vue'
-import AdBanner from './components/common/AdBanner.vue'
 import GlobalToast from './components/common/GlobalToast.vue'
 import { useAppStore } from './stores/useAppStore'
 import { toolPageContent } from './data/tool-pages'
