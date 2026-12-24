@@ -1,232 +1,507 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <script>
-  (function () {
-    try {
-      var s = localStorage.getItem('vueuse-color-scheme')
-      var dark = s === 'dark' || ((!s || s === 'auto') && window.matchMedia('(prefers-color-scheme: dark)').matches)
-      if (dark) document.documentElement.classList.add('dark')
-    } catch (e) {}
-  })()
-</script>
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-adsense-account" content="ca-pub-8846399986169251" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846399986169251" crossorigin="anonymous"></script>
-    <title>DevHub</title>
-    
-    <!-- 搜索引擎站长认证 (Google & Bing) -->
-    <meta name="google-site-verification" content="hQ9erPqBH30Xp3w2vhYCbv0J6926dausslpRig-8S8I" />
-    <meta name="msvalidate.01" content="C881F074467FD6757DFB5E6C8EE1B7DB" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="yunitytech.top — 静谧留白" />
+    <title>yunitytech.top</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg-light: #f6f4ef;
+        --bg-dark: #0d1015;
+        --mat-light: #fbfaf7;
+        --mat-dark: #141922;
+        --border-light: rgba(24, 24, 27, 0.1);
+        --border-dark: rgba(241, 245, 249, 0.1);
+        --text-light: rgba(24, 24, 27, 0.48);
+        --text-dark: rgba(241, 245, 249, 0.48);
+        --text-hover-light: rgba(24, 24, 27, 0.85);
+        --text-hover-dark: rgba(241, 245, 249, 0.85);
+        --shadow-light: 0 24px 64px -28px rgba(24, 24, 27, 0.16), 0 2px 10px -4px rgba(24, 24, 27, 0.06);
+        --shadow-dark: 0 28px 72px -24px rgba(0, 0, 0, 0.72), 0 2px 12px -4px rgba(0, 0, 0, 0.45);
 
-    <!-- SEO 基础元标签 -->
-    <meta name="description" content="DevHub 专为程序员打造的高频日常工作台：内置 100% 纯前端离线开发者工具（JSON实验室、Unix时间戳转换、JWT解码、Base64/URL编解码与MD5/SHA256哈希、正则表达式测试）与精选垂直技术导航（AI大模型、前端、后端、出海独立开发）。数据绝不上报，隐私安全无忧。" />
-    <meta name="keywords" content="开发者工具箱,程序员工作台,前端工具箱,纯前端离线工具,JSON格式化校验,时间戳转换,JWT解码器,正则表达式在线测试,Base64编解码,MD5加密,AI大模型导航,独立开发出海,DevHub" />
-    <meta name="author" content="upowerman" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://yunitytech.top/" />
+        --bg: var(--bg-light);
+        --mat: var(--mat-light);
+        --border: var(--border-light);
+        --text: var(--text-light);
+        --text-hover: var(--text-hover-light);
+        --shadow: var(--shadow-light);
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="DevHub" />
-    <meta property="og:description" content="专为程序员设计的高频工作台：内置纯前端离线开发者小工具与精选高质量技术资源导航。数据 100% 本地运算，绝不上报。" />
-    <meta property="og:url" content="https://yunitytech.top/" />
-    <meta property="og:site_name" content="DevHub" />
-    <meta property="og:image" content="https://yunitytech.top/og-cover.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+        color-scheme: light dark;
+      }
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DevHub" />
-    <meta name="twitter:description" content="专为程序员设计的高频工作台：内置纯前端离线开发者小工具与精选高质量技术资源导航。数据 100% 本地运算，绝不上报。" />
-    <meta name="twitter:image" content="https://yunitytech.top/og-cover.png" />
-
-    <!-- 结构化数据 (JSON-LD) 供 Google、Bing 等搜索引擎识别 WebApp 与站点导航 -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "@id": "https://yunitytech.top/#webapp",
-          "name": "DevHub",
-          "url": "https://yunitytech.top/",
-          "description": "专为程序员设计的高频工作台：内置纯前端离线开发者小工具与精选高质量技术资源导航。",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "All",
-          "browserRequirements": "Requires JavaScript. Requires HTML5.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "ItemList",
-          "@id": "https://yunitytech.top/#tools-list",
-          "name": "DevHub 内置纯前端小工具",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "JSON 实验室",
-              "url": "https://yunitytech.top/tools/json/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "时间戳转换器 (Unix Timestamp Converter)",
-              "url": "https://yunitytech.top/tools/timestamp/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "JWT 解码器",
-              "url": "https://yunitytech.top/tools/jwt/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "编解码与哈希",
-              "url": "https://yunitytech.top/tools/codec/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "正则测试与速查",
-              "url": "https://yunitytech.top/tools/regex/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Cron 表达式工具",
-              "url": "https://yunitytech.top/tools/cron/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "UUID 生成器",
-              "url": "https://yunitytech.top/tools/uuid/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "颜色转换器",
-              "url": "https://yunitytech.top/tools/color/"
-            }
-          ]
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: var(--bg-dark);
+          --mat: var(--mat-dark);
+          --border: var(--border-dark);
+          --text: var(--text-dark);
+          --text-hover: var(--text-hover-dark);
+          --shadow: var(--shadow-dark);
         }
-      ]
-    }
-    </script>
-  </head>
-  <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
-    <div id="app">
-      <!-- 搜索引擎预渲染静态语义内容（Vue 挂载后会自动平滑接管替换） -->
-      <header style="max-width: 1200px; margin: 0 auto; padding: 24px 16px;">
-        <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 8px;">DevHub - 开发者复合型工作台与资源导航</h1>
-        <p style="color: #64748b; font-size: 14px;">专为程序员打造的高频日常工作台 · 100% 纯前端离线开发者小工具 · 精选垂直技术生态导航</p>
-      </header>
-      <main style="max-width: 1200px; margin: 0 auto; padding: 0 16px 40px;">
-        <section style="margin-bottom: 32px;">
-          <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">内置高频纯前端离线小工具</h2>
-          <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/json/" style="color: #16a34a; text-decoration: none; font-weight: 600;">JSON 实验室</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">2/4空格美化格式化、单行压缩、语法错误精确定位与一键复制。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/timestamp/" style="color: #16a34a; text-decoration: none; font-weight: 600;">时间戳转换 (Unix Timestamp)</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">Unix 秒/毫秒时间戳与北京时间双向转换、10门编程语言获取时间戳速查及常用秒数换算对照。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/jwt/" style="color: #16a34a; text-decoration: none; font-weight: 600;">JWT 解码器</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">Header 与 Payload 结构化着色解析、Claims 检查、exp 过期时间预警。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/codec/" style="color: #16a34a; text-decoration: none; font-weight: 600;">全能编解码与哈希</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">安全 UTF-8 中文/Emoji Base64 编解码、URL 编解码、MD5 与 SHA256 哈希计算。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/regex/" style="color: #16a34a; text-decoration: none; font-weight: 600;">正则测试与速查</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">实时多项高亮匹配、防抖与 ReDoS 防护、预置手机号/邮箱/IP常用模板。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/cron/" style="color: #16a34a; text-decoration: none; font-weight: 600;">Cron 表达式工具</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">标准 5/6 位 Cron 解析、中文语义描述与未来 5 次执行时间计算。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/uuid/" style="color: #16a34a; text-decoration: none; font-weight: 600;">UUID 生成器</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">v4 随机与 v7 时间戳有序 UUID 批量生成,支持大小写与连字符开关。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/color/" style="color: #16a34a; text-decoration: none; font-weight: 600;">颜色转换器</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">HEX/RGB/HSL 实时互转与 WCAG 黑白对比度达标检查。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/aes/" style="color: #16a34a; text-decoration: none; font-weight: 600;">AES 加解密实验室</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">CBC/ECB/CTR 全模式、PKCS7 填充与 Java/Python/Go 多语言联调代码生成。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/case/" style="color: #16a34a; text-decoration: none; font-weight: 600;">变量命名风格转换</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">小驼峰/大驼峰/下划线/常量等 8 种代码命名风格互转与多行批量处理。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/sql/" style="color: #16a34a; text-decoration: none; font-weight: 600;">SQL 格式化与美化</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">MySQL/Postgres/SQLite 多方言排版、关键字大小写与单行极简压缩。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/curl/" style="color: #16a34a; text-decoration: none; font-weight: 600;">cURL 转多语言代码</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">cURL 命令一键生成原生 Fetch、Axios、Python requests、Go 及 Java 代码。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/diff/" style="color: #16a34a; text-decoration: none; font-weight: 600;">文本与代码 Diff 对比</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">行级高亮比对、忽略空白字符与标准 Git 统一补丁 (Patch) 导出。</p>
-            </li>
-            <li style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-              <h3 style="font-size: 16px; margin-bottom: 6px;"><a href="/tools/json-to-type/" style="color: #16a34a; text-decoration: none; font-weight: 600;">JSON 转 TS/Go 类型声明</a></h3>
-              <p style="font-size: 13px; color: #64748b; margin: 0;">JSON 一键生成 TypeScript Interface、Go Struct 结构体与 Python Pydantic 类。</p>
-            </li>
-          </ul>
-        </section>
+      }
 
-        <section style="margin-bottom: 32px;">
-          <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">精选分类技术导航</h2>
-          <p style="font-size: 14px; color: #64748b; line-height: 1.8;">
-            收录前沿 <strong>AI 与大模型</strong>（DeepSeek、ChatGPT、Claude、Hugging Face、Ollama）、<strong>前端与跨端</strong>（Vue 3、React、Tailwind CSS、Vite、TypeScript）、<strong>后端与云原生</strong>（Spring Boot、Docker Hub、Linux 命令速查、Kubernetes）、<strong>独立开发与出海</strong>（Product Hunt、Supabase、Cloudflare、Stripe）以及<strong>极客技术社区</strong>（GitHub Trending、V2EX、Hacker News、LINUX DO）。
-          </p>
-        </section>
-      </main>
-    </div>
-    <noscript>
-      <div style="padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; line-height: 1.6;">
-        <h2>DevHub - 开发者复合型工作台与资源导航</h2>
-        <p>专为程序员设计的高频工作台：内置纯前端离线开发者小工具（JSON格式化与校验、Unix时间戳转换器、JWT解码器、Base64/URL编解码与MD5/SHA256哈希计算、正则表达式测试器）与精选高质量技术资源导航。</p>
-        <ul>
-          <li><a href="/tools/json/">JSON 实验室在线格式化与校验</a></li>
-          <li><a href="/tools/timestamp/">Unix 时间戳秒与毫秒双向转换</a></li>
-          <li><a href="/tools/jwt/">JWT 在线解码与 Token 过期校验</a></li>
-          <li><a href="/tools/codec/">Base64/URL 编解码与 MD5/SHA256 哈希计算</a></li>
-          <li><a href="/tools/regex/">正则表达式在线测试与常用正则模板速查</a></li>
-          <li><a href="/tools/cron/">Cron 表达式在线生成解析与下次执行时间计算</a></li>
-          <li><a href="/tools/uuid/">UUID v4/v7 在线批量生成器</a></li>
-          <li><a href="/tools/color/">HEX/RGB/HSL 颜色在线转换与对比度检查</a></li>
-          <li><a href="/tools/aes/">AES 在线加解密实验室与多语言联调</a></li>
-          <li><a href="/tools/case/">变量命名风格转换与多行批量处理</a></li>
-          <li><a href="/tools/sql/">SQL 在线格式化、美化与单行压缩</a></li>
-          <li><a href="/tools/curl/">cURL 命令转多语言代码工具</a></li>
-          <li><a href="/tools/diff/">文本与代码 Diff 在线对比与补丁导出</a></li>
-          <li><a href="/tools/json-to-type/">JSON 转 TypeScript / Go 类型声明</a></li>
-        </ul>
-        <p>本网站为纯前端应用，所有计算 100% 在客户端浏览器中完成，杜绝代码与隐私泄露风险。请在浏览器中启用 JavaScript 获取最佳交互体验。</p>
-      </div>
-    </noscript>
-    <script type="module" src="/src/main.ts"></script>
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(var(--bg-light), var(--bg-dark));
+          --mat: light-dark(var(--mat-light), var(--mat-dark));
+          --border: light-dark(var(--border-light), var(--border-dark));
+          --text: light-dark(var(--text-light), var(--text-dark));
+          --text-hover: light-dark(var(--text-hover-light), var(--text-hover-dark));
+          --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        padding: clamp(24px, 6vw, 64px);
+        transition: background-color 0.35s ease, color 0.35s ease;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: 100%;
+        display: grid;
+        place-items: center;
+      }
+
+      .gallery-piece {
+        width: min(76vw, 440px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        padding: clamp(14px, 3vw, 22px);
+        background-color: var(--mat);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        box-shadow: var(--shadow);
+        transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .canvas-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 2px;
+        border: 1px solid var(--border);
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+        touch-action: manipulation;
+      }
+
+      .meta-bar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 2px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        color: var(--text);
+      }
+
+      .domain-mark {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
+        user-select: none;
+      }
+
+      .motion-btn {
+        appearance: none;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        color: var(--text);
+        font: inherit;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        cursor: pointer;
+        transition: color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .motion-btn:hover {
+        color: var(--text-hover);
+        border-color: var(--border);
+      }
+
+      .motion-btn:focus-visible {
+        outline: 2px solid var(--text-hover);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <figure class="gallery-piece">
+        <div class="frame">
+          <div class="canvas-wrap">
+            <canvas
+              id="artCanvas"
+              role="img"
+              aria-label="一幅极简水墨山海画作，点击画面可激起轻柔水波"
+            ></canvas>
+          </div>
+        </div>
+        <figcaption class="meta-bar">
+          <span class="domain-mark">yunitytech.top</span>
+          <button type="button" id="motionToggle" class="motion-btn">暂停</button>
+        </figcaption>
+      </figure>
+    </main>
+
+    <script>
+      (() => {
+        const canvas = document.getElementById('artCanvas');
+        const toggleBtn = document.getElementById('motionToggle');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        let isDark = darkQuery.matches;
+        let isPaused = reducedMotionQuery.matches;
+        let userToggled = false;
+        let rafId = 0;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let time = 0;
+        let lastTs = 0;
+        let pointer = { x: 0.5, y: 0.45, active: false };
+        const ripples = [];
+
+        // Pre-rendered subtle paper grain canvas
+        const grainCanvas = document.createElement('canvas');
+        grainCanvas.width = 128;
+        grainCanvas.height = 128;
+        const gCtx = grainCanvas.getContext('2d');
+        if (gCtx) {
+          const img = gCtx.createImageData(128, 128);
+          for (let i = 0; i < img.data.length; i += 4) {
+            const v = Math.random() > 0.5 ? 255 : 0;
+            img.data[i] = v;
+            img.data[i + 1] = v;
+            img.data[i + 2] = v;
+            img.data[i + 3] = 7;
+          }
+          gCtx.putImageData(img, 0, 0);
+        }
+
+        function getPalette() {
+          if (isDark) {
+            return {
+              skyTop: '#111622',
+              skyBottom: '#1c2433',
+              celestial: '#e8edf5',
+              celestialGlow: 'rgba(226, 232, 240, 0.14)',
+              ridgeFar: 'rgba(130, 148, 178, 0.22)',
+              ridgeMid: 'rgba(71, 85, 105, 0.44)',
+              ridgeNear: 'rgba(24, 31, 44, 0.85)',
+              waterTop: '#151c28',
+              waterBottom: '#0c1018',
+              horizon: 'rgba(226, 232, 240, 0.16)',
+              shimmer: 'rgba(226, 232, 240, 0.22)',
+              ripple: 'rgba(226, 232, 240, 0.28)',
+              seal: 'rgba(217, 119, 108, 0.78)'
+            };
+          }
+          return {
+            skyTop: '#edeae1',
+            skyBottom: '#f7f5ef',
+            celestial: '#d6705c',
+            celestialGlow: 'rgba(214, 112, 92, 0.16)',
+            ridgeFar: 'rgba(120, 130, 138, 0.22)',
+            ridgeMid: 'rgba(82, 92, 100, 0.36)',
+            ridgeNear: 'rgba(42, 49, 56, 0.68)',
+            waterTop: '#eae6dc',
+            waterBottom: '#dfdacf',
+            horizon: 'rgba(42, 49, 56, 0.14)',
+            shimmer: 'rgba(214, 112, 92, 0.24)',
+            ripple: 'rgba(55, 65, 81, 0.24)',
+            seal: 'rgba(194, 65, 52, 0.78)'
+          };
+        }
+
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(1, Math.round(rect.width));
+          height = Math.max(1, Math.round(rect.height));
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          renderFrame();
+        }
+
+        function drawRidge(horizonY, baseHeight, amp1, freq1, phase1, amp2, freq2, color, drift) {
+          ctx.beginPath();
+          ctx.moveTo(0, horizonY);
+          const steps = 72;
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const x = t * width;
+            const envelope = Math.sin(t * Math.PI);
+            const h =
+              baseHeight * (0.45 + 0.55 * envelope) +
+              Math.sin(t * freq1 + phase1 + drift) * amp1 * envelope +
+              Math.cos(t * freq2 + phase1 * 1.7) * amp2 * envelope;
+            ctx.lineTo(x, horizonY - Math.max(0, h));
+          }
+          ctx.lineTo(width, horizonY);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+
+        function renderFrame() {
+          if (!width || !height) return;
+          const p = getPalette();
+          const horizonY = height * 0.62;
+          const pxOffset = pointer.active ? (pointer.x - 0.5) * 10 : 0;
+          const breathe = Math.sin(time * 0.45);
+
+          // Sky
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+          skyGrad.addColorStop(0, p.skyTop);
+          skyGrad.addColorStop(1, p.skyBottom);
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, width, horizonY);
+
+          // Sun / Moon & Halo
+          const cx = width * 0.66 + pxOffset * 0.4;
+          const cy = height * 0.27 + breathe * 2;
+          const r = Math.min(width, height) * 0.085;
+
+          const halo = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r * 3.2);
+          halo.addColorStop(0, p.celestialGlow);
+          halo.addColorStop(1, 'transparent');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = p.celestial;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Layered Ink Mountains
+          drawRidge(horizonY, height * 0.17, height * 0.04, 4.2, 0.6, height * 0.015, 9.5, p.ridgeFar, pxOffset * 0.004);
+          drawRidge(horizonY, height * 0.12, height * 0.032, 5.1, 2.2, height * 0.012, 11.2, p.ridgeMid, pxOffset * 0.008);
+          drawRidge(horizonY, height * 0.07, height * 0.024, 6.4, 4.1, height * 0.009, 13.0, p.ridgeNear, pxOffset * 0.012);
+
+          // Water
+          const waterGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+          waterGrad.addColorStop(0, p.waterTop);
+          waterGrad.addColorStop(1, p.waterBottom);
+          ctx.fillStyle = waterGrad;
+          ctx.fillRect(0, horizonY, width, height - horizonY);
+
+          // Horizon hairline
+          ctx.strokeStyle = p.horizon;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, horizonY + 0.5);
+          ctx.lineTo(width, horizonY + 0.5);
+          ctx.stroke();
+
+          // Celestial reflection streaks on water
+          ctx.strokeStyle = p.shimmer;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < 12; i++) {
+            const k = (i + 0.5) / 12;
+            const y = horizonY + 12 + Math.pow(k, 1.35) * (height - horizonY - 28);
+            const sway = Math.sin(time * 1.1 + i * 0.9) * (3 + k * 6);
+            const halfW = r * (0.95 - k * 0.55) + Math.cos(time * 0.9 + i) * 3;
+            ctx.lineWidth = 1.2 + k * 0.8;
+            ctx.beginPath();
+            ctx.moveTo(cx + sway - halfW, y);
+            ctx.lineTo(cx + sway + halfW, y);
+            ctx.stroke();
+          }
+
+          // Interactive ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            const progress = rp.age / rp.maxAge;
+            if (progress >= 1) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            const alpha = (1 - progress) * 0.75;
+            const rx = 6 + progress * rp.maxRadius;
+            const ry = rx * 0.28;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = p.ripple;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.ellipse(rp.x, rp.y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Minimal artist seal mark in bottom-left of painting
+          const sealSize = 10;
+          const sx = 18;
+          const sy = height - 28;
+          ctx.strokeStyle = p.seal;
+          ctx.lineWidth = 1.1;
+          ctx.strokeRect(sx, sy, sealSize, sealSize);
+          ctx.fillStyle = p.seal;
+          ctx.fillRect(sx + 3.5, sy + 3.5, 3, 3);
+
+          // Subtle paper grain overlay
+          const pattern = ctx.createPattern(grainCanvas, 'repeat');
+          if (pattern) {
+            ctx.fillStyle = pattern;
+            ctx.fillRect(0, 0, width, height);
+          }
+        }
+
+        function tick(ts) {
+          if (!lastTs) lastTs = ts;
+          const dt = Math.min(0.05, (ts - lastTs) / 1000);
+          lastTs = ts;
+
+          if (!isPaused) {
+            time += dt;
+            for (let i = 0; i < ripples.length; i++) {
+              ripples[i].age += dt;
+            }
+            renderFrame();
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+          }
+        }
+
+        function syncToggleUI() {
+          if (!toggleBtn) return;
+          toggleBtn.textContent = isPaused ? '动态' : '暂停';
+          toggleBtn.setAttribute('aria-label', isPaused ? '开启画面微动效果' : '暂停画面微动效果');
+        }
+
+        function startLoop() {
+          if (!isPaused && !rafId) {
+            lastTs = 0;
+            rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        function spawnRipple(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = Math.max(height * 0.63, clientY - rect.top);
+          ripples.push({
+            x,
+            y,
+            age: 0,
+            maxAge: 2.6,
+            maxRadius: 46 + Math.random() * 22
+          });
+          if (ripples.length > 8) ripples.shift();
+          if (isPaused) renderFrame();
+        }
+
+        canvas.addEventListener('pointermove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = (e.clientX - rect.left) / Math.max(1, rect.width);
+          pointer.y = (e.clientY - rect.top) / Math.max(1, rect.height);
+          pointer.active = true;
+          if (isPaused) renderFrame();
+        });
+
+        canvas.addEventListener('pointerleave', () => {
+          pointer.active = false;
+          if (isPaused) renderFrame();
+        });
+
+        canvas.addEventListener('pointerdown', (e) => {
+          spawnRipple(e.clientX, e.clientY);
+        });
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            userToggled = true;
+            isPaused = !isPaused;
+            syncToggleUI();
+            if (isPaused) {
+              stopLoop();
+              renderFrame();
+            } else {
+              startLoop();
+            }
+          });
+        }
+
+        darkQuery.addEventListener('change', (e) => {
+          isDark = e.matches;
+          renderFrame();
+        });
+
+        reducedMotionQuery.addEventListener('change', (e) => {
+          if (!userToggled) {
+            isPaused = e.matches;
+            syncToggleUI();
+            if (isPaused) {
+              stopLoop();
+              renderFrame();
+            } else {
+              startLoop();
+            }
+          }
+        });
+
+        window.addEventListener('resize', resize);
+        syncToggleUI();
+        resize();
+        startLoop();
+      })();
+    </script>
   </body>
 </html>
