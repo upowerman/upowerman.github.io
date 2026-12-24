@@ -1,56 +1,73 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="yunitytech.top — 静谧留白" />
-    <title>yunitytech.top</title>
+    <script>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+      } catch (e) {}
+    </script>
+    <meta name="description" content="yunitytech.top — you are here." />
+    <title>you are here. — yunitytech.top</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
-        --bg-light: #f6f4ef;
-        --bg-dark: #0d1015;
-        --mat-light: #fbfaf7;
-        --mat-dark: #141922;
-        --border-light: rgba(24, 24, 27, 0.1);
-        --border-dark: rgba(241, 245, 249, 0.1);
-        --text-light: rgba(24, 24, 27, 0.48);
-        --text-dark: rgba(241, 245, 249, 0.48);
-        --text-hover-light: rgba(24, 24, 27, 0.85);
-        --text-hover-dark: rgba(241, 245, 249, 0.85);
-        --shadow-light: 0 24px 64px -28px rgba(24, 24, 27, 0.16), 0 2px 10px -4px rgba(24, 24, 27, 0.06);
-        --shadow-dark: 0 28px 72px -24px rgba(0, 0, 0, 0.72), 0 2px 12px -4px rgba(0, 0, 0, 0.45);
+        --bg-light: #f4f2ec;
+        --bg-dark: #111317;
+        --text-light: rgba(58, 56, 53, 0.56);
+        --text-dark: rgba(226, 224, 218, 0.52);
+        --text-hover-light: rgba(58, 56, 53, 0.9);
+        --text-hover-dark: rgba(240, 238, 232, 0.9);
+        --pill-light: rgba(0, 0, 0, 0.055);
+        --pill-dark: rgba(255, 255, 255, 0.08);
 
-        --bg: var(--bg-light);
-        --mat: var(--mat-light);
-        --border: var(--border-light);
-        --text: var(--text-light);
-        --text-hover: var(--text-hover-light);
-        --shadow: var(--shadow-light);
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-hover: light-dark(var(--text-hover-light), var(--text-hover-dark));
+        --pill: light-dark(var(--pill-light), var(--pill-dark));
 
         color-scheme: light dark;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: var(--bg-dark);
-          --mat: var(--mat-dark);
-          --border: var(--border-dark);
-          --text: var(--text-dark);
-          --text-hover: var(--text-hover-dark);
-          --shadow: var(--shadow-dark);
-        }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
       }
 
-      @supports (color: light-dark(white, black)) {
+      :root:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+
+      @supports not (color: light-dark(white, black)) {
         :root {
-          --bg: light-dark(var(--bg-light), var(--bg-dark));
-          --mat: light-dark(var(--mat-light), var(--mat-dark));
-          --border: light-dark(var(--border-light), var(--border-dark));
-          --text: light-dark(var(--text-light), var(--text-dark));
-          --text-hover: light-dark(var(--text-hover-light), var(--text-hover-dark));
-          --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
+          --bg: var(--bg-light);
+          --text: var(--text-light);
+          --text-hover: var(--text-hover-light);
+          --pill: var(--pill-light);
+        }
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --text-hover: var(--text-hover-dark);
+            --pill: var(--pill-dark);
+          }
+        }
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+          --bg: var(--bg-dark);
+          --text: var(--text-dark);
+          --text-hover: var(--text-hover-dark);
+          --pill: var(--pill-dark);
+        }
+        :root:has(> head > meta[name="color-scheme"][content="light"]) {
+          --bg: var(--bg-light);
+          --text: var(--text-light);
+          --text-hover: var(--text-hover-light);
+          --pill: var(--pill-light);
         }
       }
 
@@ -64,443 +81,1211 @@
 
       html,
       body {
-        height: 100%;
-      }
-
-      body {
-        background-color: var(--bg);
-        color: var(--text);
-        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-        display: grid;
-        place-items: center;
-        min-height: 100dvh;
-        padding: clamp(24px, 6vw, 64px);
-        transition: background-color 0.35s ease, color 0.35s ease;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      main {
-        width: 100%;
-        display: grid;
-        place-items: center;
-      }
-
-      .gallery-piece {
-        width: min(76vw, 440px);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 18px;
-      }
-
-      .frame {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 4 / 5;
-        padding: clamp(14px, 3vw, 22px);
-        background-color: var(--mat);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        box-shadow: var(--shadow);
-        transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-      }
-
-      .canvas-wrap {
-        position: relative;
         width: 100%;
         height: 100%;
         overflow: hidden;
-        border-radius: 2px;
-        border: 1px solid var(--border);
       }
 
-      canvas {
+      body {
+        position: relative;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: background-color 0.35s ease, color 0.35s ease;
+      }
+
+      #mobileCanvas {
         display: block;
         width: 100%;
-        height: 100%;
-        cursor: crosshair;
-        touch-action: manipulation;
+        height: 100dvh;
+        touch-action: none;
+        cursor: default;
       }
 
-      .meta-bar {
-        width: 100%;
+      .hud-top-left {
+        position: fixed;
+        top: max(20px, calc(env(safe-area-inset-top) + 16px));
+        left: max(20px, calc(env(safe-area-inset-left) + 20px));
+        font-size: clamp(12px, 1.4vw, 14px);
+        letter-spacing: 0.02em;
+        color: var(--text);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .hud-top-right {
+        position: fixed;
+        top: max(14px, calc(env(safe-area-inset-top) + 10px));
+        right: max(14px, calc(env(safe-area-inset-right) + 14px));
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding-inline: 2px;
-        font-size: 12px;
-        letter-spacing: 0.14em;
-        color: var(--text);
+        gap: 4px;
+        z-index: 10;
       }
 
-      .domain-mark {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        letter-spacing: 0.12em;
-        text-transform: lowercase;
-        user-select: none;
-      }
-
-      .motion-btn {
+      .icon-btn {
         appearance: none;
         background: transparent;
-        border: 1px solid transparent;
+        border: none;
+        width: 44px;
+        height: 44px;
         border-radius: 999px;
+        display: grid;
+        place-items: center;
         color: var(--text);
-        font: inherit;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        padding: 4px 10px;
         cursor: pointer;
-        transition: color 0.2s ease, border-color 0.2s ease;
+        position: relative;
+        transition: color 0.2s ease;
       }
 
-      .motion-btn:hover {
+      .icon-btn::before {
+        content: "";
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background-color: transparent;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .icon-btn:hover {
         color: var(--text-hover);
-        border-color: var(--border);
       }
 
-      .motion-btn:focus-visible {
+      .icon-btn:hover::before,
+      .icon-btn:focus-visible::before {
+        background-color: var(--pill);
+      }
+
+      .icon-btn:focus-visible {
         outline: 2px solid var(--text-hover);
-        outline-offset: 2px;
+        outline-offset: -2px;
+      }
+
+      .icon-btn svg {
+        position: relative;
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .hud-bottom {
+        position: fixed;
+        bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 32px);
+        text-align: center;
+        font-size: clamp(11px, 1.3vw, 13px);
+        letter-spacing: 0.02em;
+        color: var(--text);
+        pointer-events: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        z-index: 10;
+      }
+
+      .icon-btn .when-dark,
+      .icon-btn .when-light,
+      .icon-btn .when-muted,
+      .icon-btn .when-unmuted {
+        display: none;
+      }
+
+      /* Theme icon visibility follows active color scheme without JS flicker */
+      @media (prefers-color-scheme: light) {
+        .theme-btn .when-light { display: block; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .theme-btn .when-dark { display: block; }
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .when-light {
+        display: none;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .when-dark {
+        display: block;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .when-dark {
+        display: none;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .when-light {
+        display: block;
+      }
+
+      .sound-btn[data-muted="true"] .when-muted {
+        display: block;
+      }
+      .sound-btn[data-muted="false"] .when-unmuted {
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        .hud-top-left {
+          top: max(18px, calc(env(safe-area-inset-top) + 14px));
+          left: max(18px, calc(env(safe-area-inset-left) + 18px));
+        }
+        .hud-bottom {
+          font-size: 11px;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <figure class="gallery-piece">
-        <div class="frame">
-          <div class="canvas-wrap">
-            <canvas
-              id="artCanvas"
-              role="img"
-              aria-label="一幅极简水墨山海画作，点击画面可激起轻柔水波"
-            ></canvas>
-          </div>
-        </div>
-        <figcaption class="meta-bar">
-          <span class="domain-mark">yunitytech.top</span>
-          <button type="button" id="motionToggle" class="motion-btn">暂停</button>
-        </figcaption>
-      </figure>
-    </main>
+    <div class="hud-top-left">you are here.</div>
+
+    <div class="hud-top-right">
+      <button
+        type="button"
+        id="soundToggle"
+        class="icon-btn sound-btn"
+        data-muted="true"
+        aria-label="Enable ambient wind chime sound"
+        title="Sound"
+      >
+        <svg class="when-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+        <svg class="when-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="themeToggle"
+        class="icon-btn theme-btn"
+        aria-label="Toggle color theme"
+        title="Theme"
+      >
+        <svg class="when-light" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="when-dark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+    </div>
+
+    <canvas
+      id="mobileCanvas"
+      role="img"
+      aria-label="Calder-style kinetic hanging mobile with red disc, blue leaf, yellow crescent moon, wood planet, origami paper crane, and a sleeping cat"
+    ></canvas>
+
+    <div class="hud-bottom" id="hintText">yunitytech.top · drag pieces or click to blow wind</div>
 
     <script>
       (() => {
-        const canvas = document.getElementById('artCanvas');
-        const toggleBtn = document.getElementById('motionToggle');
+        const canvas = document.getElementById('mobileCanvas');
+        const soundBtn = document.getElementById('soundToggle');
+        const themeBtn = document.getElementById('themeToggle');
+        const hintEl = document.getElementById('hintText');
+        const metaScheme = document.querySelector('meta[name="color-scheme"]');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        // Touch-friendly hint copy on coarse-pointer devices
+        const coarseQuery = window.matchMedia('(pointer: coarse)');
+        function syncHintText() {
+          if (!hintEl) return;
+          hintEl.textContent = coarseQuery.matches
+            ? 'yunitytech.top · drag pieces or tap to blow wind'
+            : 'yunitytech.top · drag pieces or click to blow wind';
+        }
+        syncHintText();
+        coarseQuery.addEventListener('change', syncHintText);
 
-        let isDark = darkQuery.matches;
-        let isPaused = reducedMotionQuery.matches;
-        let userToggled = false;
-        let rafId = 0;
-        let width = 0;
-        let height = 0;
-        let dpr = 1;
-        let time = 0;
-        let lastTs = 0;
-        let pointer = { x: 0.5, y: 0.45, active: false };
-        const ripples = [];
+        // Theme management (system default + 2-state literal override)
+        const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        // Pre-rendered subtle paper grain canvas
+        function getSystemScheme() {
+          return darkMedia.matches ? 'dark' : 'light';
+        }
+
+        function getEffectiveScheme() {
+          const content = metaScheme ? metaScheme.content : 'light dark';
+          if (content === 'dark' || content === 'light') return content;
+          return getSystemScheme();
+        }
+
+        function updateThemeAria() {
+          if (!themeBtn) return;
+          const dark = getEffectiveScheme() === 'dark';
+          themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const current = getEffectiveScheme();
+            const target = current === 'dark' ? 'light' : 'dark';
+            const sys = getSystemScheme();
+            if (target !== sys) {
+              try { localStorage.setItem('color-scheme', target); } catch (e) {}
+              if (metaScheme) metaScheme.content = target;
+            } else {
+              try { localStorage.removeItem('color-scheme'); } catch (e) {}
+              if (metaScheme) metaScheme.content = 'light dark';
+            }
+            updateThemeAria();
+          });
+        }
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'color-scheme' && metaScheme) {
+            metaScheme.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+            updateThemeAria();
+          }
+        });
+
+        darkMedia.addEventListener('change', () => {
+          updateThemeAria();
+        });
+        updateThemeAria();
+
+        // Gentle Web Audio wind chime synthesizer
+        let audioCtx = null;
+        let isMuted = true;
+        let lastChimeTime = 0;
+        const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        }
+
+        function playChime(noteIndex, volume = 0.045, delay = 0) {
+          if (isMuted || !audioCtx || audioCtx.state !== 'running') return;
+          const now = audioCtx.currentTime + delay;
+          const freq = PENTATONIC[((noteIndex % PENTATONIC.length) + PENTATONIC.length) % PENTATONIC.length];
+
+          const osc = audioCtx.createOscillator();
+          const oscHarm = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          oscHarm.type = 'triangle';
+          oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+          const harmGain = audioCtx.createGain();
+          harmGain.gain.setValueAtTime(0.15, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.005, Math.min(0.08, volume)), now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+          osc.connect(gain);
+          oscHarm.connect(harmGain);
+          harmGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          oscHarm.start(now);
+          osc.stop(now + 2.2);
+          oscHarm.stop(now + 2.2);
+        }
+
+        if (soundBtn) {
+          soundBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            soundBtn.dataset.muted = String(isMuted);
+            soundBtn.setAttribute('aria-label', isMuted ? 'Enable ambient wind chime sound' : 'Mute ambient wind chime sound');
+            if (!isMuted) {
+              ensureAudio();
+              playChime(0, 0.035, 0.02);
+              playChime(2, 0.025, 0.16);
+            }
+          });
+        }
+
+        // Subtle paper noise texture
         const grainCanvas = document.createElement('canvas');
-        grainCanvas.width = 128;
-        grainCanvas.height = 128;
+        grainCanvas.width = 160;
+        grainCanvas.height = 160;
         const gCtx = grainCanvas.getContext('2d');
+        let grainPatternLight = null;
+        let grainPatternDark = null;
         if (gCtx) {
-          const img = gCtx.createImageData(128, 128);
+          const img = gCtx.createImageData(160, 160);
           for (let i = 0; i < img.data.length; i += 4) {
             const v = Math.random() > 0.5 ? 255 : 0;
             img.data[i] = v;
             img.data[i + 1] = v;
             img.data[i + 2] = v;
-            img.data[i + 3] = 7;
+            img.data[i + 3] = 9;
           }
           gCtx.putImageData(img, 0, 0);
+          grainPatternLight = ctx.createPattern(grainCanvas, 'repeat');
+
+          const imgDark = gCtx.createImageData(160, 160);
+          for (let i = 0; i < imgDark.data.length; i += 4) {
+            const v = Math.random() > 0.5 ? 255 : 0;
+            imgDark.data[i] = v;
+            imgDark.data[i + 1] = v;
+            imgDark.data[i + 2] = v;
+            imgDark.data[i + 3] = 7;
+          }
+          gCtx.putImageData(imgDark, 0, 0);
+          grainPatternDark = ctx.createPattern(grainCanvas, 'repeat');
         }
 
         function getPalette() {
-          if (isDark) {
+          const dark = getEffectiveScheme() === 'dark';
+          if (dark) {
             return {
-              skyTop: '#111622',
-              skyBottom: '#1c2433',
-              celestial: '#e8edf5',
-              celestialGlow: 'rgba(226, 232, 240, 0.14)',
-              ridgeFar: 'rgba(130, 148, 178, 0.22)',
-              ridgeMid: 'rgba(71, 85, 105, 0.44)',
-              ridgeNear: 'rgba(24, 31, 44, 0.85)',
-              waterTop: '#151c28',
-              waterBottom: '#0c1018',
-              horizon: 'rgba(226, 232, 240, 0.16)',
-              shimmer: 'rgba(226, 232, 240, 0.22)',
-              ripple: 'rgba(226, 232, 240, 0.28)',
-              seal: 'rgba(217, 119, 108, 0.78)'
+              bg: '#111317',
+              wire: '#a3abb6',
+              eyeletFill: '#111317',
+              shadowRgb: '0, 0, 0',
+              shadowMult: 1.85,
+              wind: 'rgba(226, 232, 240, 0.14)',
+              red: '#df5946',
+              redEdge: '#b84231',
+              blue: '#3c77d6',
+              blueEdge: '#2755a3',
+              yellow: '#f4ca44',
+              yellowEdge: '#c79e22',
+              wood: '#c89e69',
+              woodStripe: '#ad824c',
+              woodLight: '#d8b482',
+              woodEdge: '#8a6437',
+              craneLight: '#e3d7c4',
+              craneMid: '#cdbba0',
+              craneDark: '#ae997a',
+              craneEdge: '#827158',
+              catBody: '#d7ccc0',
+              catShadow: '#beb0a1',
+              catEdge: '#7d7267',
+              grain: grainPatternDark
             };
           }
           return {
-            skyTop: '#edeae1',
-            skyBottom: '#f7f5ef',
-            celestial: '#d6705c',
-            celestialGlow: 'rgba(214, 112, 92, 0.16)',
-            ridgeFar: 'rgba(120, 130, 138, 0.22)',
-            ridgeMid: 'rgba(82, 92, 100, 0.36)',
-            ridgeNear: 'rgba(42, 49, 56, 0.68)',
-            waterTop: '#eae6dc',
-            waterBottom: '#dfdacf',
-            horizon: 'rgba(42, 49, 56, 0.14)',
-            shimmer: 'rgba(214, 112, 92, 0.24)',
-            ripple: 'rgba(55, 65, 81, 0.24)',
-            seal: 'rgba(194, 65, 52, 0.78)'
+            bg: '#f4f2ec',
+            wire: '#3a3835',
+            eyeletFill: '#f4f2ec',
+            shadowRgb: '48, 43, 36',
+            shadowMult: 1.0,
+            wind: 'rgba(90, 84, 74, 0.14)',
+            red: '#d84b37',
+            redEdge: '#ae3726',
+            blue: '#2962bd',
+            blueEdge: '#1d4991',
+            yellow: '#f5c73b',
+            yellowEdge: '#cfa121',
+            wood: '#cca26d',
+            woodStripe: '#b48750',
+            woodLight: '#dab585',
+            woodEdge: '#8f693c',
+            craneLight: '#efe3d1',
+            craneMid: '#ddcab0',
+            craneDark: '#c4ab89',
+            craneEdge: '#8f7b60',
+            catBody: '#dfd4c8',
+            catShadow: '#cbbdad',
+            catEdge: '#5b544c',
+            grain: grainPatternLight
           };
         }
 
+        // Physics state for 4 hierarchical beams + 6 pieces
+        const beams = [
+          { angle: 0.012, omega: 0, rest: 0, stiffness: 5.5, damping: 1.45, leftX: -148, rightX: 112, sag: 18 },
+          { angle: -0.018, omega: 0, rest: 0, stiffness: 6.4, damping: 1.55, leftX: -108, rightX: 132, sag: 16 },
+          { angle: 0.015, omega: 0, rest: 0, stiffness: 7.2, damping: 1.65, leftX: -98, rightX: 92, sag: 14 },
+          { angle: -0.01, omega: 0, rest: 0, stiffness: 8.2, damping: 1.75, leftX: -66, rightX: 66, sag: 11 }
+        ];
+
+        const pieces = [
+          { id: 'red', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 34, worldX: 0, worldY: 0, floorDepth: 0.35, baseShadowR: 46 },
+          { id: 'blue', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 32, worldX: 0, worldY: 0, floorDepth: 0.5, baseShadowR: 42 },
+          { id: 'yellow', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 32, worldX: 0, worldY: 0, floorDepth: 0.58, baseShadowR: 40 },
+          { id: 'wood', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 28, worldX: 0, worldY: 0, floorDepth: 0.68, baseShadowR: 34 },
+          { id: 'crane', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 30, worldX: 0, worldY: 0, floorDepth: 0.86, baseShadowR: 29 },
+          { id: 'cat', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 28, worldX: 0, worldY: 0, floorDepth: 0.8, baseShadowR: 30 }
+        ];
+
+        const windWisps = [];
+        let vw = 0;
+        let vh = 0;
+        let dpr = 1;
+        let time = 0;
+        let lastTs = 0;
+        let reducedMotion = reducedMotionMedia.matches;
+
+        // Viewport transform mapping design coordinates to responsive screen coordinates
+        // Bounding box in design units (origin = Level 1 pivot):
+        // x spans roughly [-185, +415] => center = +115, width = 600
+        // y spans roughly [0, +395]
+        const DESIGN_CENTER_X = 115;
+        const DESIGN_WIDTH = 620;
+        const DESIGN_HEIGHT = 435;
+        let viewScale = 1;
+        let originX = 0;
+        let originY = 120;
+        let floorY = 600;
+
+        function computeLayout() {
+          const isNarrow = vw < 640;
+          const padX = isNarrow ? 28 : 96;
+          const topMargin = isNarrow ? 76 : 86;
+          const bottomMargin = isNarrow ? 72 : 84;
+          const availW = Math.max(220, vw - padX);
+          const availH = Math.max(240, vh - topMargin - bottomMargin);
+
+          viewScale = Math.min(availW / DESIGN_WIDTH, availH / (DESIGN_HEIGHT + 72), 1.28);
+          originX = vw * 0.5 - DESIGN_CENTER_X * viewScale;
+
+          const mobileSpanH = DESIGN_HEIGHT * viewScale;
+          const maxShadowGap = isNarrow ? 118 : 96;
+          const shadowGap = Math.max(52, Math.min(maxShadowGap, (availH - mobileSpanH) * 0.5));
+          const verticalSlack = Math.max(0, availH - mobileSpanH - shadowGap);
+          originY = topMargin + Math.min(verticalSlack * 0.45, vh * 0.22);
+          floorY = Math.min(vh - bottomMargin, originY + mobileSpanH + shadowGap);
+        }
+
         function resize() {
-          const rect = canvas.getBoundingClientRect();
           dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = Math.max(1, Math.round(rect.width));
-          height = Math.max(1, Math.round(rect.height));
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
+          vw = window.innerWidth;
+          vh = window.innerHeight;
+          canvas.width = Math.round(vw * dpr);
+          canvas.height = Math.round(vh * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          renderFrame();
+          computeLayout();
+          render();
         }
 
-        function drawRidge(horizonY, baseHeight, amp1, freq1, phase1, amp2, freq2, color, drift) {
-          ctx.beginPath();
-          ctx.moveTo(0, horizonY);
-          const steps = 72;
-          for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            const x = t * width;
-            const envelope = Math.sin(t * Math.PI);
-            const h =
-              baseHeight * (0.45 + 0.55 * envelope) +
-              Math.sin(t * freq1 + phase1 + drift) * amp1 * envelope +
-              Math.cos(t * freq2 + phase1 * 1.7) * amp2 * envelope;
-            ctx.lineTo(x, horizonY - Math.max(0, h));
+        function rotatePoint(lx, ly, angle) {
+          const c = Math.cos(angle);
+          const s = Math.sin(angle);
+          return { x: lx * c - ly * s, y: lx * s + ly * c };
+        }
+
+        // Solve exact 2D positions of all beams and pieces in design space
+        function solveKinematics() {
+          const b1 = beams[0];
+          const b2 = beams[1];
+          const b3 = beams[2];
+          const b4 = beams[3];
+
+          const p1 = { x: 0, y: 0 };
+          const b1L = rotatePoint(b1.leftX, b1.sag, b1.angle);
+          const b1R = rotatePoint(b1.rightX, b1.sag, b1.angle);
+          const j1L = { x: p1.x + b1L.x, y: p1.y + b1L.y };
+          const j1R = { x: p1.x + b1R.x, y: p1.y + b1R.y };
+
+          // Piece 0: Red organic disc on Level 1 left
+          const dropRed = 52;
+          const redAngle = b1.angle * 0.25 + pieces[0].sway;
+          const redAnchor = {
+            x: j1L.x + Math.sin(redAngle) * dropRed,
+            y: j1L.y + Math.cos(redAngle) * dropRed
+          };
+
+          // Level 2 pivot hanging from Level 1 right
+          const drop12 = 76;
+          const wire12Angle = b1.angle * 0.16 + b2.angle * 0.12;
+          const p2 = {
+            x: j1R.x + Math.sin(wire12Angle) * drop12,
+            y: j1R.y + Math.cos(wire12Angle) * drop12
+          };
+          const b2L = rotatePoint(b2.leftX, b2.sag, b2.angle);
+          const b2R = rotatePoint(b2.rightX, b2.sag, b2.angle);
+          const j2L = { x: p2.x + b2L.x, y: p2.y + b2L.y };
+          const j2R = { x: p2.x + b2R.x, y: p2.y + b2R.y };
+
+          // Piece 1: Blue leaf on Level 2 left
+          const dropBlue = 54;
+          const blueAngle = b2.angle * 0.25 + pieces[1].sway;
+          const blueAnchor = {
+            x: j2L.x + Math.sin(blueAngle) * dropBlue,
+            y: j2L.y + Math.cos(blueAngle) * dropBlue
+          };
+
+          // Level 3 pivot hanging from Level 2 right
+          const drop23 = 96;
+          const wire23Angle = b2.angle * 0.16 + b3.angle * 0.12;
+          const p3 = {
+            x: j2R.x + Math.sin(wire23Angle) * drop23,
+            y: j2R.y + Math.cos(wire23Angle) * drop23
+          };
+
+          // Piece 2: Yellow crescent moon suspended from Level 2 right eyelet (floating just above Level 3 pivot)
+          const dropMoon = 56;
+          const moonAngle = b2.angle * 0.2 + pieces[2].sway;
+          const moonAnchor = {
+            x: j2R.x + Math.sin(moonAngle) * dropMoon,
+            y: j2R.y + Math.cos(moonAngle) * dropMoon
+          };
+
+          const b3L = rotatePoint(b3.leftX, b3.sag, b3.angle);
+          const b3R = rotatePoint(b3.rightX, b3.sag, b3.angle);
+          const j3L = { x: p3.x + b3L.x, y: p3.y + b3L.y };
+          const j3R = { x: p3.x + b3R.x, y: p3.y + b3R.y };
+
+          // Piece 3: Wood planet on Level 3 left
+          const dropWood = 58;
+          const woodAngle = b3.angle * 0.25 + pieces[3].sway;
+          const woodAnchor = {
+            x: j3L.x + Math.sin(woodAngle) * dropWood,
+            y: j3L.y + Math.cos(woodAngle) * dropWood
+          };
+
+          // Level 4 pivot hanging from Level 3 right
+          const drop34 = 78;
+          const wire34Angle = b3.angle * 0.16 + b4.angle * 0.12;
+          const p4 = {
+            x: j3R.x + Math.sin(wire34Angle) * drop34,
+            y: j3R.y + Math.cos(wire34Angle) * drop34
+          };
+          const b4L = rotatePoint(b4.leftX, b4.sag, b4.angle);
+          const b4R = rotatePoint(b4.rightX, b4.sag, b4.angle);
+          const j4L = { x: p4.x + b4L.x, y: p4.y + b4L.y };
+          const j4R = { x: p4.x + b4R.x, y: p4.y + b4R.y };
+
+          // Piece 4: Origami crane on Level 4 left
+          const dropCrane = 64;
+          const craneAngle = b4.angle * 0.25 + pieces[4].sway;
+          const craneAnchor = {
+            x: j4L.x + Math.sin(craneAngle) * dropCrane,
+            y: j4L.y + Math.cos(craneAngle) * dropCrane
+          };
+
+          // Piece 5: Sleeping cat perched on Level 4 right arm (around 48% along right arm)
+          const catLocalX = b4.rightX * 0.5;
+          const catLocalY = b4.sag * 0.28;
+          const catRel = rotatePoint(catLocalX, catLocalY, b4.angle);
+          const catAnchor = { x: p4.x + catRel.x, y: p4.y + catRel.y };
+
+          // Store screen-space coordinates for hit-testing & floor shadows
+          const anchors = [redAnchor, blueAnchor, moonAnchor, woodAnchor, craneAnchor, catAnchor];
+          for (let i = 0; i < pieces.length; i++) {
+            pieces[i].worldX = originX + anchors[i].x * viewScale;
+            pieces[i].worldY = originY + anchors[i].y * viewScale;
           }
-          ctx.lineTo(width, horizonY);
-          ctx.closePath();
-          ctx.fillStyle = color;
-          ctx.fill();
+
+          return {
+            p1, j1L, j1R,
+            p2, j2L, j2R,
+            p3, j3L, j3R,
+            p4, j4L, j4R,
+            redAnchor, blueAnchor, moonAnchor, woodAnchor, craneAnchor, catAnchor
+          };
         }
 
-        function renderFrame() {
-          if (!width || !height) return;
-          const p = getPalette();
-          const horizonY = height * 0.62;
-          const pxOffset = pointer.active ? (pointer.x - 0.5) * 10 : 0;
-          const breathe = Math.sin(time * 0.45);
-
-          // Sky
-          const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-          skyGrad.addColorStop(0, p.skyTop);
-          skyGrad.addColorStop(1, p.skyBottom);
-          ctx.fillStyle = skyGrad;
-          ctx.fillRect(0, 0, width, horizonY);
-
-          // Sun / Moon & Halo
-          const cx = width * 0.66 + pxOffset * 0.4;
-          const cy = height * 0.27 + breathe * 2;
-          const r = Math.min(width, height) * 0.085;
-
-          const halo = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r * 3.2);
-          halo.addColorStop(0, p.celestialGlow);
-          halo.addColorStop(1, 'transparent');
-          ctx.fillStyle = halo;
+        function drawEyelet(x, y, pal) {
           ctx.beginPath();
-          ctx.arc(cx, cy, r * 3.2, 0, Math.PI * 2);
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = pal.eyeletFill;
           ctx.fill();
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = pal.wire;
+          ctx.stroke();
+        }
 
-          ctx.fillStyle = p.celestial;
+        function drawBeam(pivot, leftEnd, rightEnd, angle, pal) {
+          // Compute quadratic control point slightly above chord so the beam arches cleanly
+          const midX = (leftEnd.x + rightEnd.x) * 0.5;
+          const midY = (leftEnd.y + rightEnd.y) * 0.5;
+          const perp = rotatePoint(0, -18, angle);
+          const ctrlX = pivot.x * 0.65 + (midX + perp.x) * 0.35;
+          const ctrlY = pivot.y * 0.65 + (midY + perp.y) * 0.35;
+
           ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Layered Ink Mountains
-          drawRidge(horizonY, height * 0.17, height * 0.04, 4.2, 0.6, height * 0.015, 9.5, p.ridgeFar, pxOffset * 0.004);
-          drawRidge(horizonY, height * 0.12, height * 0.032, 5.1, 2.2, height * 0.012, 11.2, p.ridgeMid, pxOffset * 0.008);
-          drawRidge(horizonY, height * 0.07, height * 0.024, 6.4, 4.1, height * 0.009, 13.0, p.ridgeNear, pxOffset * 0.012);
-
-          // Water
-          const waterGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-          waterGrad.addColorStop(0, p.waterTop);
-          waterGrad.addColorStop(1, p.waterBottom);
-          ctx.fillStyle = waterGrad;
-          ctx.fillRect(0, horizonY, width, height - horizonY);
-
-          // Horizon hairline
-          ctx.strokeStyle = p.horizon;
-          ctx.lineWidth = 1;
+          ctx.moveTo(leftEnd.x, leftEnd.y);
+          ctx.quadraticCurveTo(pivot.x, pivot.y - Math.cos(angle) * 14, rightEnd.x, rightEnd.y);
+          // Actually pass right through pivot by splitting left->pivot and pivot->right curves:
           ctx.beginPath();
-          ctx.moveTo(0, horizonY + 0.5);
-          ctx.lineTo(width, horizonY + 0.5);
+          ctx.moveTo(leftEnd.x, leftEnd.y);
+          const cL = rotatePoint((leftEnd.x - pivot.x) * 0.5, -6, 0);
+          ctx.quadraticCurveTo(
+            (leftEnd.x + pivot.x) * 0.5 + Math.sin(angle) * 4,
+            (leftEnd.y + pivot.y) * 0.5 - Math.cos(angle) * 7,
+            pivot.x,
+            pivot.y
+          );
+          ctx.quadraticCurveTo(
+            (pivot.x + rightEnd.x) * 0.5 + Math.sin(angle) * 4,
+            (pivot.y + rightEnd.y) * 0.5 - Math.cos(angle) * 7,
+            rightEnd.x,
+            rightEnd.y
+          );
+          ctx.strokeStyle = pal.wire;
+          ctx.lineWidth = 1.35;
+          ctx.lineCap = 'round';
           ctx.stroke();
 
-          // Celestial reflection streaks on water
-          ctx.strokeStyle = p.shimmer;
+          drawEyelet(leftEnd.x, leftEnd.y, pal);
+          drawEyelet(rightEnd.x, rightEnd.y, pal);
+          drawEyelet(pivot.x, pivot.y, pal);
+        }
+
+        function drawRedDisc(x, y, tilt, spin, pal) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt);
+          const sx = 0.85 + 0.15 * Math.cos(spin);
+          ctx.scale(sx, 1);
+
+          // Slightly organic hand-cut Calder disc
+          ctx.beginPath();
+          ctx.moveTo(0, -24);
+          ctx.bezierCurveTo(16, -24, 25, -13, 24.5, 1);
+          ctx.bezierCurveTo(24, 15, 14, 24, -1, 23.5);
+          ctx.bezierCurveTo(-16, 23, -25, 12, -24.5, -2);
+          ctx.bezierCurveTo(-24, -16, -14, -24, 0, -24);
+          ctx.closePath();
+
+          ctx.fillStyle = pal.red;
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = pal.redEdge;
+          ctx.stroke();
+
+          // Tiny wire hole
+          ctx.beginPath();
+          ctx.arc(0, -18.5, 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = pal.redEdge;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawBlueLeaf(x, y, tilt, spin, pal) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt);
+          const sx = 0.78 + 0.22 * Math.cos(spin);
+          ctx.scale(sx, 1);
+
+          // Curved Calder boomerang / leaf cutout
+          ctx.beginPath();
+          ctx.moveTo(4, -20);
+          ctx.bezierCurveTo(18, -22, 22, -10, 12, 3);
+          ctx.bezierCurveTo(3, 14, -7, 25, -16, 23);
+          ctx.bezierCurveTo(-21, 21, -20, 9, -12, -3);
+          ctx.bezierCurveTo(-6, -12, -3, -18, 4, -20);
+          ctx.closePath();
+
+          ctx.fillStyle = pal.blue;
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = pal.blueEdge;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawYellowMoon(x, y, tilt, spin, pal) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt);
+          const sx = 0.85 + 0.15 * Math.cos(spin);
+          ctx.scale(sx, 1);
+
+          // Crescent moon cradled upward-left
+          ctx.beginPath();
+          ctx.moveTo(5, -24);
+          ctx.bezierCurveTo(22, -14, 24, 10, 8, 22);
+          ctx.bezierCurveTo(-6, 31, -25, 22, -26, 6);
+          ctx.bezierCurveTo(-15, 15, 0, 12, 6, 0);
+          ctx.bezierCurveTo(10, -9, 9, -17, 5, -24);
+          ctx.closePath();
+
+          ctx.fillStyle = pal.yellow;
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = pal.yellowEdge;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawWoodPlanet(x, y, tilt, pal) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt);
+          const r = 18.5;
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = pal.wood;
+          ctx.fill();
+
+          ctx.save();
+          ctx.clip();
+          // Subtle wood / planetary stripes
+          ctx.fillStyle = pal.woodLight;
+          ctx.fillRect(-r, -13, r * 2, 3.2);
+          ctx.fillRect(-r, -1.5, r * 2, 2.6);
+
+          ctx.fillStyle = pal.woodStripe;
+          ctx.fillRect(-r, -7, r * 2, 2.4);
+          ctx.fillRect(-r, 4.5, r * 2, 3.5);
+          ctx.fillRect(-r, 11.5, r * 2, 4);
+
+          // Soft lower-right shading
+          const shade = ctx.createRadialGradient(-5, -6, 3, 0, 0, r * 1.2);
+          shade.addColorStop(0, 'rgba(255,255,255,0.14)');
+          shade.addColorStop(0.65, 'rgba(0,0,0,0)');
+          shade.addColorStop(1, 'rgba(0,0,0,0.16)');
+          ctx.fillStyle = shade;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.restore();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.lineWidth = 1.05;
+          ctx.strokeStyle = pal.woodEdge;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawOrigamiCrane(x, y, tilt, spin, pal) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt);
+          const sx = 0.88 + 0.12 * Math.cos(spin);
+          ctx.scale(sx, 1);
+
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 0.95;
+          ctx.strokeStyle = pal.craneEdge;
+
+          // Back wing
+          ctx.beginPath();
+          ctx.moveTo(-2, -2);
+          ctx.lineTo(13, -15);
+          ctx.lineTo(8, 2);
+          ctx.closePath();
+          ctx.fillStyle = pal.craneDark;
+          ctx.fill();
+          ctx.stroke();
+
+          // Tail
+          ctx.beginPath();
+          ctx.moveTo(4, 3);
+          ctx.lineTo(18, -8);
+          ctx.lineTo(11, 7);
+          ctx.closePath();
+          ctx.fillStyle = pal.craneMid;
+          ctx.fill();
+          ctx.stroke();
+
+          // Neck & Head (facing left)
+          ctx.beginPath();
+          ctx.moveTo(-5, 3);
+          ctx.lineTo(-17, -6);
+          ctx.lineTo(-22, -3);
+          ctx.lineTo(-15, -1);
+          ctx.lineTo(-9, 8);
+          ctx.closePath();
+          ctx.fillStyle = pal.craneMid;
+          ctx.fill();
+          ctx.stroke();
+
+          // Main body
+          ctx.beginPath();
+          ctx.moveTo(-9, 8);
+          ctx.lineTo(-2, -2);
+          ctx.lineTo(11, 7);
+          ctx.lineTo(0, 12);
+          ctx.closePath();
+          ctx.fillStyle = pal.craneLight;
+          ctx.fill();
+          ctx.stroke();
+
+          // Front wing
+          ctx.beginPath();
+          ctx.moveTo(-4, 2);
+          ctx.lineTo(2, -16);
+          ctx.lineTo(8, 4);
+          ctx.closePath();
+          ctx.fillStyle = pal.craneLight;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function drawSleepingCat(x, y, beamAngle, pal) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(beamAngle);
+
+          ctx.lineWidth = 1.05;
+          ctx.strokeStyle = pal.catEdge;
+          ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
-          for (let i = 0; i < 12; i++) {
-            const k = (i + 0.5) / 12;
-            const y = horizonY + 12 + Math.pow(k, 1.35) * (height - horizonY - 28);
-            const sway = Math.sin(time * 1.1 + i * 0.9) * (3 + k * 6);
-            const halfW = r * (0.95 - k * 0.55) + Math.cos(time * 0.9 + i) * 3;
-            ctx.lineWidth = 1.2 + k * 0.8;
+
+          // Curled sleeping cat body resting on beam
+          ctx.beginPath();
+          ctx.moveTo(-14, 0);
+          ctx.bezierCurveTo(-15, -10, -4, -14, 5, -12);
+          ctx.bezierCurveTo(14, -10, 17, -3, 14, 1);
+          ctx.bezierCurveTo(10, 3, -9, 3, -14, 0);
+          ctx.closePath();
+          ctx.fillStyle = pal.catBody;
+          ctx.fill();
+          ctx.stroke();
+
+          // Subtle curled tail along bottom right
+          ctx.beginPath();
+          ctx.moveTo(11, 0.5);
+          ctx.bezierCurveTo(15, 1.5, 16, -3, 11, -4.5);
+          ctx.stroke();
+
+          // Head & ears on left
+          ctx.beginPath();
+          ctx.arc(-8, -6.5, 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = pal.catBody;
+          ctx.fill();
+          ctx.stroke();
+
+          // Left ear
+          ctx.beginPath();
+          ctx.moveTo(-12.5, -10.5);
+          ctx.lineTo(-12, -16);
+          ctx.lineTo(-8, -12);
+          ctx.closePath();
+          ctx.fillStyle = pal.catBody;
+          ctx.fill();
+          ctx.stroke();
+
+          // Right ear
+          ctx.beginPath();
+          ctx.moveTo(-6.5, -12);
+          ctx.lineTo(-4, -16.2);
+          ctx.lineTo(-2.5, -10.5);
+          ctx.closePath();
+          ctx.fillStyle = pal.catBody;
+          ctx.fill();
+          ctx.stroke();
+
+          // Tiny closed sleeping eyes
+          ctx.beginPath();
+          ctx.arc(-9.8, -6.5, 1.6, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-5.6, -6.5, 1.5, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function render() {
+          const pal = getPalette();
+          const k = solveKinematics();
+
+          // Background
+          ctx.fillStyle = pal.bg;
+          ctx.fillRect(0, 0, vw, vh);
+
+          // Floor shadows (in screen coordinates directly underneath each piece)
+          for (let i = 0; i < pieces.length; i++) {
+            const pc = pieces[i];
+            const rx = pc.baseShadowR * viewScale;
+            const ry = rx * 0.23;
+            const baseAlpha = (0.045 + pc.floorDepth * 0.045) * pal.shadowMult;
+
+            ctx.save();
+            ctx.translate(pc.worldX, floorY);
+            ctx.scale(1, ry / rx);
+            const grad = ctx.createRadialGradient(0, 0, rx * 0.12, 0, 0, rx);
+            grad.addColorStop(0, `rgba(${pal.shadowRgb}, ${baseAlpha.toFixed(3)})`);
+            grad.addColorStop(0.65, `rgba(${pal.shadowRgb}, ${(baseAlpha * 0.45).toFixed(3)})`);
+            grad.addColorStop(1, `rgba(${pal.shadowRgb}, 0)`);
             ctx.beginPath();
-            ctx.moveTo(cx + sway - halfW, y);
-            ctx.lineTo(cx + sway + halfW, y);
-            ctx.stroke();
+            ctx.arc(0, 0, rx, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.restore();
           }
 
-          // Interactive ripples
-          for (let i = ripples.length - 1; i >= 0; i--) {
-            const rp = ripples[i];
-            const progress = rp.age / rp.maxAge;
-            if (progress >= 1) {
-              ripples.splice(i, 1);
-              continue;
-            }
-            const alpha = (1 - progress) * 0.75;
-            const rx = 6 + progress * rp.maxRadius;
-            const ry = rx * 0.28;
+          // Wind gusts (subtle drifting wisps)
+          for (let i = 0; i < windWisps.length; i++) {
+            const w = windWisps[i];
+            const p = w.age / w.maxAge;
+            const alpha = Math.sin(p * Math.PI);
             ctx.save();
             ctx.globalAlpha = alpha;
-            ctx.strokeStyle = p.ripple;
-            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = pal.wind;
+            ctx.lineWidth = 1.2;
+            ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.ellipse(rp.x, rp.y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.moveTo(w.x, w.y);
+            ctx.quadraticCurveTo(w.x + w.len * 0.5, w.y - w.arc, w.x + w.len, w.y);
             ctx.stroke();
             ctx.restore();
           }
 
-          // Minimal artist seal mark in bottom-left of painting
-          const sealSize = 10;
-          const sx = 18;
-          const sy = height - 28;
-          ctx.strokeStyle = p.seal;
-          ctx.lineWidth = 1.1;
-          ctx.strokeRect(sx, sy, sealSize, sealSize);
-          ctx.fillStyle = p.seal;
-          ctx.fillRect(sx + 3.5, sy + 3.5, 3, 3);
+          // Draw ceiling wire from screen top y=0 down to Level 1 pivot
+          ctx.beginPath();
+          ctx.moveTo(originX + k.p1.x * viewScale, 0);
+          ctx.lineTo(originX + k.p1.x * viewScale, originY + k.p1.y * viewScale);
+          ctx.strokeStyle = pal.wire;
+          ctx.lineWidth = 1.35 * Math.max(0.85, Math.min(1.1, viewScale));
+          ctx.stroke();
 
-          // Subtle paper grain overlay
-          const pattern = ctx.createPattern(grainCanvas, 'repeat');
-          if (pattern) {
-            ctx.fillStyle = pattern;
-            ctx.fillRect(0, 0, width, height);
+          // Draw the 4-tier Calder mobile inside scaled design transform
+          ctx.save();
+          ctx.translate(originX, originY);
+          ctx.scale(viewScale, viewScale);
+
+          // Connecting vertical wires
+          ctx.strokeStyle = pal.wire;
+          ctx.lineWidth = 1.35;
+          ctx.lineCap = 'round';
+
+          const dropLines = [
+            [k.j1L, k.redAnchor],
+            [k.j1R, k.p2],
+            [k.j2L, k.blueAnchor],
+            [k.j2R, k.p3],
+            [k.j2R, k.moonAnchor],
+            [k.j3L, k.woodAnchor],
+            [k.j3R, k.p4],
+            [k.j4L, k.craneAnchor]
+          ];
+          for (let i = 0; i < dropLines.length; i++) {
+            const [a, b] = dropLines[i];
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+
+          // Draw beams
+          drawBeam(k.p1, k.j1L, k.j1R, beams[0].angle, pal);
+          drawBeam(k.p2, k.j2L, k.j2R, beams[1].angle, pal);
+          drawBeam(k.p3, k.j3L, k.j3R, beams[2].angle, pal);
+          drawBeam(k.p4, k.j4L, k.j4R, beams[3].angle, pal);
+
+          // Draw pieces
+          drawRedDisc(k.redAnchor.x, k.redAnchor.y, pieces[0].sway * 0.7 + beams[0].angle * 0.4, pieces[0].spin, pal);
+          drawBlueLeaf(k.blueAnchor.x, k.blueAnchor.y, pieces[1].sway * 0.8 + beams[1].angle * 0.5, pieces[1].spin, pal);
+          drawYellowMoon(k.moonAnchor.x, k.moonAnchor.y, pieces[2].sway * 0.9 + beams[1].angle * 0.4, pieces[2].spin, pal);
+          drawWoodPlanet(k.woodAnchor.x, k.woodAnchor.y, pieces[3].sway * 0.6 + beams[2].angle * 0.3, pal);
+          drawOrigamiCrane(k.craneAnchor.x, k.craneAnchor.y, pieces[4].sway * 0.7 + beams[3].angle * 0.5, pieces[4].spin, pal);
+          drawSleepingCat(k.catAnchor.x, k.catAnchor.y, beams[3].angle, pal);
+
+          ctx.restore();
+
+          // Subtle paper texture across entire viewport
+          if (pal.grain) {
+            ctx.fillStyle = pal.grain;
+            ctx.fillRect(0, 0, vw, vh);
+          }
+        }
+
+        // Interaction: Drag pieces or click empty space to blow wind
+        let dragTarget = null;
+        let pointerDownPos = null;
+        let lastPointerPos = null;
+        let hasDragged = false;
+
+        function hitTestPiece(sx, sy) {
+          let bestIdx = -1;
+          let bestDist = Infinity;
+          for (let i = 0; i < pieces.length; i++) {
+            const pc = pieces[i];
+            const radius = Math.max(28, pc.hitR * Math.max(0.85, viewScale));
+            const dx = sx - pc.worldX;
+            const dy = sy - pc.worldY;
+            const dist = Math.hypot(dx, dy);
+            if (dist <= radius && dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          }
+          return bestIdx;
+        }
+
+        function blowWind(sx, sy, dir = 1) {
+          const strength = 0.24 + Math.random() * 0.14;
+          for (let i = 0; i < beams.length; i++) {
+            const phase = (i % 2 === 0 ? 1 : -0.65);
+            beams[i].omega += dir * strength * (0.7 + i * 0.18) * phase;
+          }
+          for (let i = 0; i < pieces.length; i++) {
+            pieces[i].swayV += dir * (0.9 + Math.random() * 0.8);
+            pieces[i].spinV += dir * (1.2 + Math.random() * 1.4);
+          }
+
+          // Spawn 3 translucent wind wisps near click/tap height
+          for (let i = 0; i < 3; i++) {
+            windWisps.push({
+              x: sx - 70 + (Math.random() - 0.5) * 80,
+              y: sy + (Math.random() - 0.5) * 70,
+              vx: dir * (190 + Math.random() * 120),
+              len: 65 + Math.random() * 75,
+              arc: (Math.random() - 0.5) * 18,
+              age: 0,
+              maxAge: 0.75 + Math.random() * 0.35
+            });
+          }
+
+          // Soft ambient chime
+          if (!isMuted && performance.now() - lastChimeTime > 160) {
+            lastChimeTime = performance.now();
+            const base = Math.floor(Math.random() * PENTATONIC.length);
+            playChime(base, 0.04, 0);
+            playChime(base + 2, 0.025, 0.14);
+          }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!isMuted) ensureAudio();
+          const idx = hitTestPiece(e.clientX, e.clientY);
+          pointerDownPos = { x: e.clientX, y: e.clientY };
+          lastPointerPos = { x: e.clientX, y: e.clientY };
+          hasDragged = false;
+
+          if (idx !== -1) {
+            dragTarget = idx;
+            canvas.setPointerCapture(e.pointerId);
+            canvas.style.cursor = 'grabbing';
+            if (!isMuted) playChime(idx, 0.032, 0);
+          }
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          const sx = e.clientX;
+          const sy = e.clientY;
+
+          if (dragTarget !== null && lastPointerPos) {
+            const dx = sx - lastPointerPos.x;
+            const dy = sy - lastPointerPos.y;
+            if (Math.hypot(sx - pointerDownPos.x, sy - pointerDownPos.y) > 4) {
+              hasDragged = true;
+            }
+            const forceX = dx / Math.max(160, 260 * viewScale);
+            const forceY = dy / Math.max(160, 260 * viewScale);
+
+            // Propagate drag impulse into piece & parent beam hierarchy
+            const pc = pieces[dragTarget];
+            pc.swayV += forceX * 4.5;
+            pc.spinV += forceX * 3.8;
+
+            // Map piece index to affected beams
+            const beamMap = [
+              [0],
+              [1, 0],
+              [1, 0],
+              [2, 1, 0],
+              [3, 2, 1, 0],
+              [3, 2, 1, 0]
+            ][dragTarget];
+
+            for (let j = 0; j < beamMap.length; j++) {
+              const bIdx = beamMap[j];
+              const weight = 1 / (1 + j * 0.8);
+              const sideSign = (dragTarget === 0 || dragTarget === 1 || dragTarget === 3 || dragTarget === 4) ? -1 : 1;
+              beams[bIdx].omega += (forceX * 2.1 + forceY * sideSign * 1.9) * weight;
+            }
+
+            lastPointerPos = { x: sx, y: sy };
+            return;
+          }
+
+          // Hover cursor feedback + subtle breeze when moving mouse over pieces
+          const hoverIdx = hitTestPiece(sx, sy);
+          canvas.style.cursor = hoverIdx !== -1 ? 'grab' : 'default';
+          if (lastPointerPos) {
+            const moveDx = sx - lastPointerPos.x;
+            if (hoverIdx !== -1 && Math.abs(moveDx) > 2) {
+              pieces[hoverIdx].swayV += (moveDx * 0.008);
+            }
+          }
+          lastPointerPos = { x: sx, y: sy };
+        });
+
+        function endPointer(e) {
+          if (dragTarget === null && pointerDownPos && !hasDragged) {
+            const dir = e.clientX < vw * 0.5 ? 1 : -1;
+            blowWind(e.clientX, e.clientY, dir);
+          }
+          if (dragTarget !== null) {
+            try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+          }
+          dragTarget = null;
+          pointerDownPos = null;
+          canvas.style.cursor = hitTestPiece(e.clientX, e.clientY) !== -1 ? 'grab' : 'default';
+        }
+
+        canvas.addEventListener('pointerup', endPointer);
+        canvas.addEventListener('pointercancel', endPointer);
+
+        // Physics simulation step
+        function stepPhysics(dt) {
+          const ambient = reducedMotion ? 0 : (
+            Math.sin(time * 0.55) * 0.022 +
+            Math.sin(time * 1.15 + 1.4) * 0.014
+          );
+
+          for (let i = 0; i < beams.length; i++) {
+            const b = beams[i];
+            const childCoupling = i < beams.length - 1 ? beams[i + 1].angle * 0.45 : 0;
+            const windFactor = ambient * (0.8 + i * 0.25) * (i % 2 === 0 ? 1 : -0.8);
+            const acc = -b.stiffness * (b.angle - b.rest) - b.damping * b.omega + windFactor + childCoupling;
+            b.omega += acc * dt;
+            b.angle = Math.max(-0.55, Math.min(0.55, b.angle + b.omega * dt));
+          }
+
+          for (let i = 0; i < pieces.length; i++) {
+            const pc = pieces[i];
+            const gust = reducedMotion ? 0 : Math.sin(time * 0.9 + i * 1.3) * 0.06;
+            const accSway = -9.5 * pc.sway - 2.1 * pc.swayV + gust;
+            pc.swayV += accSway * dt;
+            pc.sway = Math.max(-0.7, Math.min(0.7, pc.sway + pc.swayV * dt));
+
+            pc.spinV += (-1.2 * pc.spinV - 0.6 * Math.sin(pc.spin)) * dt;
+            pc.spin += pc.spinV * dt;
+          }
+
+          for (let i = windWisps.length - 1; i >= 0; i--) {
+            const w = windWisps[i];
+            w.age += dt;
+            w.x += w.vx * dt;
+            if (w.age >= w.maxAge) windWisps.splice(i, 1);
           }
         }
 
         function tick(ts) {
           if (!lastTs) lastTs = ts;
-          const dt = Math.min(0.05, (ts - lastTs) / 1000);
+          const dt = Math.min(0.033, (ts - lastTs) / 1000);
           lastTs = ts;
+          time += dt;
 
-          if (!isPaused) {
-            time += dt;
-            for (let i = 0; i < ripples.length; i++) {
-              ripples[i].age += dt;
-            }
-            renderFrame();
-            rafId = window.requestAnimationFrame(tick);
-          } else {
-            rafId = 0;
-          }
+          stepPhysics(dt);
+          render();
+          window.requestAnimationFrame(tick);
         }
 
-        function syncToggleUI() {
-          if (!toggleBtn) return;
-          toggleBtn.textContent = isPaused ? '动态' : '暂停';
-          toggleBtn.setAttribute('aria-label', isPaused ? '开启画面微动效果' : '暂停画面微动效果');
-        }
-
-        function startLoop() {
-          if (!isPaused && !rafId) {
-            lastTs = 0;
-            rafId = window.requestAnimationFrame(tick);
-          }
-        }
-
-        function stopLoop() {
-          if (rafId) {
-            window.cancelAnimationFrame(rafId);
-            rafId = 0;
-          }
-        }
-
-        function spawnRipple(clientX, clientY) {
-          const rect = canvas.getBoundingClientRect();
-          const x = clientX - rect.left;
-          const y = Math.max(height * 0.63, clientY - rect.top);
-          ripples.push({
-            x,
-            y,
-            age: 0,
-            maxAge: 2.6,
-            maxRadius: 46 + Math.random() * 22
-          });
-          if (ripples.length > 8) ripples.shift();
-          if (isPaused) renderFrame();
-        }
-
-        canvas.addEventListener('pointermove', (e) => {
-          const rect = canvas.getBoundingClientRect();
-          pointer.x = (e.clientX - rect.left) / Math.max(1, rect.width);
-          pointer.y = (e.clientY - rect.top) / Math.max(1, rect.height);
-          pointer.active = true;
-          if (isPaused) renderFrame();
-        });
-
-        canvas.addEventListener('pointerleave', () => {
-          pointer.active = false;
-          if (isPaused) renderFrame();
-        });
-
-        canvas.addEventListener('pointerdown', (e) => {
-          spawnRipple(e.clientX, e.clientY);
-        });
-
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', () => {
-            userToggled = true;
-            isPaused = !isPaused;
-            syncToggleUI();
-            if (isPaused) {
-              stopLoop();
-              renderFrame();
-            } else {
-              startLoop();
-            }
-          });
-        }
-
-        darkQuery.addEventListener('change', (e) => {
-          isDark = e.matches;
-          renderFrame();
-        });
-
-        reducedMotionQuery.addEventListener('change', (e) => {
-          if (!userToggled) {
-            isPaused = e.matches;
-            syncToggleUI();
-            if (isPaused) {
-              stopLoop();
-              renderFrame();
-            } else {
-              startLoop();
-            }
-          }
+        reducedMotionMedia.addEventListener('change', (e) => {
+          reducedMotion = e.matches;
         });
 
         window.addEventListener('resize', resize);
-        syncToggleUI();
         resize();
-        startLoop();
+        window.requestAnimationFrame(tick);
       })();
     </script>
   </body>
