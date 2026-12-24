@@ -17,10 +17,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
-        --bg: light-dark(#f4f2ec, #111317);
-        --text: light-dark(rgba(58, 56, 53, 0.78), rgba(226, 224, 218, 0.8));
-        --muted: light-dark(rgba(58, 56, 53, 0.45), rgba(226, 224, 218, 0.45));
-        --border: light-dark(rgba(58, 56, 53, 0.16), rgba(226, 224, 218, 0.16));
+        --bg: light-dark(#f3efe6, #12151e);
+        --text: light-dark(rgba(48, 44, 39, 0.85), rgba(232, 228, 220, 0.85));
+        --muted: light-dark(rgba(48, 44, 39, 0.62), rgba(232, 228, 220, 0.62));
+        --border: light-dark(rgba(48, 44, 39, 0.2), rgba(232, 228, 220, 0.2));
         color-scheme: light dark;
       }
 
@@ -33,17 +33,17 @@
 
       @supports not (color: light-dark(white, black)) {
         :root {
-          --bg: #f4f2ec;
-          --text: rgba(58, 56, 53, 0.78);
-          --muted: rgba(58, 56, 53, 0.45);
-          --border: rgba(58, 56, 53, 0.16);
+          --bg: #f3efe6;
+          --text: rgba(48, 44, 39, 0.85);
+          --muted: rgba(48, 44, 39, 0.62);
+          --border: rgba(48, 44, 39, 0.2);
         }
         @media (prefers-color-scheme: dark) {
           :root {
-            --bg: #111317;
-            --text: rgba(226, 224, 218, 0.8);
-            --muted: rgba(226, 224, 218, 0.45);
-            --border: rgba(226, 224, 218, 0.16);
+            --bg: #12151e;
+            --text: rgba(232, 228, 220, 0.85);
+            --muted: rgba(232, 228, 220, 0.62);
+            --border: rgba(232, 228, 220, 0.2);
           }
         }
       }

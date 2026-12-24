@@ -17,19 +17,24 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
-        --bg-light: #f4f2ec;
-        --bg-dark: #111317;
-        --text-light: rgba(58, 56, 53, 0.56);
-        --text-dark: rgba(226, 224, 218, 0.52);
-        --text-hover-light: rgba(58, 56, 53, 0.9);
-        --text-hover-dark: rgba(240, 238, 232, 0.9);
-        --pill-light: rgba(0, 0, 0, 0.055);
-        --pill-dark: rgba(255, 255, 255, 0.08);
+        /* Curated gallery paper & sumi indigo surfaces */
+        --bg-light: #f3efe6;
+        --bg-dark: #12151e;
+        /* Accessible muted ink tokens (>= 4.5:1 against bg) */
+        --text-light: rgba(48, 44, 39, 0.72);
+        --text-dark: rgba(232, 228, 220, 0.72);
+        --text-hover-light: rgba(34, 31, 27, 0.96);
+        --text-hover-dark: rgba(246, 243, 236, 0.96);
+        --pill-light: rgba(48, 44, 39, 0.07);
+        --pill-dark: rgba(232, 228, 220, 0.1);
+        --accent-light: #c94c38;
+        --accent-dark: #e26b56;
 
         --bg: light-dark(var(--bg-light), var(--bg-dark));
         --text: light-dark(var(--text-light), var(--text-dark));
         --text-hover: light-dark(var(--text-hover-light), var(--text-hover-dark));
         --pill: light-dark(var(--pill-light), var(--pill-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
 
         color-scheme: light dark;
       }
@@ -48,6 +53,7 @@
           --text: var(--text-light);
           --text-hover: var(--text-hover-light);
           --pill: var(--pill-light);
+          --accent: var(--accent-light);
         }
         @media (prefers-color-scheme: dark) {
           :root {
@@ -55,6 +61,7 @@
             --text: var(--text-dark);
             --text-hover: var(--text-hover-dark);
             --pill: var(--pill-dark);
+            --accent: var(--accent-dark);
           }
         }
         :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -62,12 +69,14 @@
           --text: var(--text-dark);
           --text-hover: var(--text-hover-dark);
           --pill: var(--pill-dark);
+          --accent: var(--accent-dark);
         }
         :root:has(> head > meta[name="color-scheme"][content="light"]) {
           --bg: var(--bg-light);
           --text: var(--text-light);
           --text-hover: var(--text-hover-light);
           --pill: var(--pill-light);
+          --accent: var(--accent-light);
         }
       }
 
@@ -94,7 +103,7 @@
         -webkit-font-smoothing: antialiased;
         user-select: none;
         -webkit-user-select: none;
-        transition: background-color 0.35s ease, color 0.35s ease;
+        transition: background-color 0.45s ease, color 0.35s ease;
       }
 
       #mobileCanvas {
@@ -105,12 +114,17 @@
         cursor: default;
       }
 
+      #mobileCanvas:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: -8px;
+      }
+
       .hud-top-left {
         position: fixed;
         top: max(20px, calc(env(safe-area-inset-top) + 16px));
         left: max(20px, calc(env(safe-area-inset-left) + 20px));
         font-size: clamp(12px, 1.4vw, 14px);
-        letter-spacing: 0.02em;
+        letter-spacing: 0.03em;
         color: var(--text);
         pointer-events: none;
         z-index: 10;
@@ -138,7 +152,7 @@
         color: var(--text);
         cursor: pointer;
         position: relative;
-        transition: color 0.2s ease;
+        transition: color 0.2s ease, transform 0.15s ease;
       }
 
       .icon-btn::before {
@@ -153,6 +167,10 @@
 
       .icon-btn:hover {
         color: var(--text-hover);
+      }
+
+      .icon-btn:active {
+        transform: scale(0.94);
       }
 
       .icon-btn:hover::before,
@@ -176,6 +194,22 @@
         stroke-linejoin: round;
       }
 
+      /* Subtle active dot on sound button when unmuted */
+      .sound-btn[data-muted="false"] {
+        color: var(--text-hover);
+      }
+
+      .sound-btn[data-muted="false"]::after {
+        content: "";
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background-color: var(--accent);
+      }
+
       .hud-bottom {
         position: fixed;
         bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
@@ -184,7 +218,7 @@
         width: calc(100% - 32px);
         text-align: center;
         font-size: clamp(11px, 1.3vw, 13px);
-        letter-spacing: 0.02em;
+        letter-spacing: 0.025em;
         color: var(--text);
         pointer-events: none;
         white-space: nowrap;
@@ -200,7 +234,6 @@
         display: none;
       }
 
-      /* Theme icon visibility follows active color scheme without JS flicker */
       @media (prefers-color-scheme: light) {
         .theme-btn .when-light { display: block; }
       }
@@ -227,6 +260,17 @@
         display: block;
       }
 
+      @media (forced-colors: active) {
+        .icon-btn {
+          color: ButtonText;
+          border: 1px solid ButtonBorder;
+        }
+        .hud-top-left,
+        .hud-bottom {
+          color: CanvasText;
+        }
+      }
+
       @media (max-width: 480px) {
         .hud-top-left {
           top: max(18px, calc(env(safe-area-inset-top) + 14px));
@@ -248,7 +292,7 @@
         class="icon-btn sound-btn"
         data-muted="true"
         aria-label="Enable ambient wind chime sound"
-        title="Sound"
+        title="Wind chime sound"
       >
         <svg class="when-muted" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M11 5L6 9H2v6h4l5 4V5z" />
@@ -267,7 +311,7 @@
         id="themeToggle"
         class="icon-btn theme-btn"
         aria-label="Toggle color theme"
-        title="Theme"
+        title="Switch light / dark"
       >
         <svg class="when-light" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -281,11 +325,12 @@
 
     <canvas
       id="mobileCanvas"
+      tabindex="0"
       role="img"
-      aria-label="Calder-style kinetic hanging mobile with red disc, blue leaf, yellow crescent moon, wood planet, origami paper crane, and a sleeping cat"
+      aria-label="Calder-style kinetic hanging mobile with mineral gouache pieces and a sleeping cat. Press space or arrow keys to blow a gentle breeze."
     ></canvas>
 
-    <div class="hud-bottom" id="hintText">yunitytech.top · drag pieces or click to blow wind</div>
+    <div class="hud-bottom" id="hintText">yunitytech.top · drag pieces, swipe or click for breeze</div>
 
     <script>
       (() => {
@@ -298,13 +343,13 @@
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        // Touch-friendly hint copy on coarse-pointer devices
+        // Touch vs mouse hint wording
         const coarseQuery = window.matchMedia('(pointer: coarse)');
         function syncHintText() {
           if (!hintEl) return;
           hintEl.textContent = coarseQuery.matches
-            ? 'yunitytech.top · drag pieces or tap to blow wind'
-            : 'yunitytech.top · drag pieces or click to blow wind';
+            ? 'yunitytech.top · drag pieces, swipe or tap for breeze'
+            : 'yunitytech.top · drag pieces, swipe or click for breeze';
         }
         syncHintText();
         coarseQuery.addEventListener('change', syncHintText);
@@ -373,7 +418,7 @@
           }
         }
 
-        function playChime(noteIndex, volume = 0.045, delay = 0) {
+        function playChime(noteIndex, volume = 0.04, delay = 0) {
           if (isMuted || !audioCtx || audioCtx.state !== 'running') return;
           const now = audioCtx.currentTime + delay;
           const freq = PENTATONIC[((noteIndex % PENTATONIC.length) + PENTATONIC.length) % PENTATONIC.length];
@@ -389,11 +434,11 @@
           oscHarm.frequency.setValueAtTime(freq * 2, now);
 
           const harmGain = audioCtx.createGain();
-          harmGain.gain.setValueAtTime(0.15, now);
+          harmGain.gain.setValueAtTime(0.12, now);
 
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(Math.max(0.005, Math.min(0.08, volume)), now + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.005, Math.min(0.075, volume)), now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
 
           osc.connect(gain);
           oscHarm.connect(harmGain);
@@ -402,8 +447,8 @@
 
           osc.start(now);
           oscHarm.start(now);
-          osc.stop(now + 2.2);
-          oscHarm.stop(now + 2.2);
+          osc.stop(now + 2.4);
+          oscHarm.stop(now + 2.4);
         }
 
         if (soundBtn) {
@@ -413,13 +458,13 @@
             soundBtn.setAttribute('aria-label', isMuted ? 'Enable ambient wind chime sound' : 'Mute ambient wind chime sound');
             if (!isMuted) {
               ensureAudio();
-              playChime(0, 0.035, 0.02);
-              playChime(2, 0.025, 0.16);
+              playChime(0, 0.034, 0.02);
+              playChime(2, 0.024, 0.17);
             }
           });
         }
 
-        // Subtle paper noise texture
+        // Fine mineral paper grain texture
         const grainCanvas = document.createElement('canvas');
         grainCanvas.width = 160;
         grainCanvas.height = 160;
@@ -433,7 +478,7 @@
             img.data[i] = v;
             img.data[i + 1] = v;
             img.data[i + 2] = v;
-            img.data[i + 3] = 9;
+            img.data[i + 3] = 8;
           }
           gCtx.putImageData(img, 0, 0);
           grainPatternLight = ctx.createPattern(grainCanvas, 'repeat');
@@ -444,88 +489,108 @@
             imgDark.data[i] = v;
             imgDark.data[i + 1] = v;
             imgDark.data[i + 2] = v;
-            imgDark.data[i + 3] = 7;
+            imgDark.data[i + 3] = 6;
           }
           gCtx.putImageData(imgDark, 0, 0);
           grainPatternDark = ctx.createPattern(grainCanvas, 'repeat');
         }
 
+        // Curated mineral gouache & nocturnal museum palettes
         function getPalette() {
           const dark = getEffectiveScheme() === 'dark';
           if (dark) {
             return {
-              bg: '#111317',
-              wire: '#a3abb6',
-              eyeletFill: '#111317',
+              dark: true,
+              bgCenter: '#171b26',
+              bgEdge: '#0d1017',
+              wire: '#8f98a8',
+              eyeletFill: '#141822',
               shadowRgb: '0, 0, 0',
-              shadowMult: 1.85,
-              wind: 'rgba(226, 232, 240, 0.14)',
-              red: '#df5946',
-              redEdge: '#b84231',
-              blue: '#3c77d6',
-              blueEdge: '#2755a3',
-              yellow: '#f4ca44',
-              yellowEdge: '#c79e22',
-              wood: '#c89e69',
-              woodStripe: '#ad824c',
-              woodLight: '#d8b482',
-              woodEdge: '#8a6437',
-              craneLight: '#e3d7c4',
-              craneMid: '#cdbba0',
-              craneDark: '#ae997a',
-              craneEdge: '#827158',
-              catBody: '#d7ccc0',
-              catShadow: '#beb0a1',
-              catEdge: '#7d7267',
+              shadowMult: 2.1,
+              wind: 'rgba(220, 226, 238, 0.16)',
+              moonGlow: 'rgba(240, 200, 92, 0.13)',
+              hoverGlow: 'rgba(240, 238, 232, 0.12)',
+              // Mineral gouache pigments (night-tuned)
+              redA: '#e46a56',
+              redB: '#bf4635',
+              redEdge: '#9e3829',
+              blueA: '#5484cb',
+              blueB: '#365e9c',
+              blueEdge: '#27477a',
+              yellowA: '#f2ca5b',
+              yellowB: '#d6a536',
+              yellowEdge: '#b58724',
+              woodA: '#cf9f68',
+              woodB: '#a67846',
+              woodLight: '#dfbc8e',
+              woodStripe: '#8f6538',
+              woodEdge: '#73502b',
+              craneLight: '#e5dac7',
+              craneMid: '#cabaa1',
+              craneDark: '#a79579',
+              craneEdge: '#786852',
+              catBody: '#d9cfc3',
+              catBelly: '#bfb3a5',
+              catEdge: '#6e645b',
               grain: grainPatternDark
             };
           }
           return {
-            bg: '#f4f2ec',
-            wire: '#3a3835',
-            eyeletFill: '#f4f2ec',
-            shadowRgb: '48, 43, 36',
+            dark: false,
+            bgCenter: '#f7f4ec',
+            bgEdge: '#eae5d8',
+            wire: '#3d3934',
+            eyeletFill: '#f4f0e7',
+            shadowRgb: '52, 45, 36',
             shadowMult: 1.0,
-            wind: 'rgba(90, 84, 74, 0.14)',
-            red: '#d84b37',
-            redEdge: '#ae3726',
-            blue: '#2962bd',
-            blueEdge: '#1d4991',
-            yellow: '#f5c73b',
-            yellowEdge: '#cfa121',
-            wood: '#cca26d',
-            woodStripe: '#b48750',
-            woodLight: '#dab585',
-            woodEdge: '#8f693c',
-            craneLight: '#efe3d1',
-            craneMid: '#ddcab0',
-            craneDark: '#c4ab89',
-            craneEdge: '#8f7b60',
-            catBody: '#dfd4c8',
-            catShadow: '#cbbdad',
-            catEdge: '#5b544c',
+            wind: 'rgba(84, 76, 65, 0.15)',
+            moonGlow: 'rgba(228, 174, 52, 0.09)',
+            hoverGlow: 'rgba(61, 57, 52, 0.09)',
+            // Mineral gouache pigments (sunlit gallery)
+            redA: '#d45340',
+            redB: '#b83c2a',
+            redEdge: '#962e1f',
+            blueA: '#35609e',
+            blueB: '#22457a',
+            blueEdge: '#19345e',
+            yellowA: '#ecc049',
+            yellowB: '#d49d27',
+            yellowEdge: '#b28019',
+            woodA: '#d3a974',
+            woodB: '#b38550',
+            woodLight: '#e3c499',
+            woodStripe: '#9b6f3f',
+            woodEdge: '#7c572f',
+            craneLight: '#f4ebdc',
+            craneMid: '#e0ceb4',
+            craneDark: '#c5ad8b',
+            craneEdge: '#8a765c',
+            catBody: '#e5dbd0',
+            catBelly: '#cfc2b4',
+            catEdge: '#544d45',
             grain: grainPatternLight
           };
         }
 
         // Physics state for 4 hierarchical beams + 6 pieces
         const beams = [
-          { angle: 0.012, omega: 0, rest: 0, stiffness: 5.5, damping: 1.45, leftX: -148, rightX: 112, sag: 18 },
-          { angle: -0.018, omega: 0, rest: 0, stiffness: 6.4, damping: 1.55, leftX: -108, rightX: 132, sag: 16 },
-          { angle: 0.015, omega: 0, rest: 0, stiffness: 7.2, damping: 1.65, leftX: -98, rightX: 92, sag: 14 },
-          { angle: -0.01, omega: 0, rest: 0, stiffness: 8.2, damping: 1.75, leftX: -66, rightX: 66, sag: 11 }
+          { angle: 0.012, omega: 0, rest: 0, stiffness: 5.5, damping: 1.55, leftX: -148, rightX: 112, sag: 18 },
+          { angle: -0.018, omega: 0, rest: 0, stiffness: 6.4, damping: 1.65, leftX: -108, rightX: 132, sag: 16 },
+          { angle: 0.015, omega: 0, rest: 0, stiffness: 7.2, damping: 1.75, leftX: -98, rightX: 92, sag: 14 },
+          { angle: -0.01, omega: 0, rest: 0, stiffness: 8.2, damping: 1.85, leftX: -66, rightX: 66, sag: 11 }
         ];
 
         const pieces = [
-          { id: 'red', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 34, worldX: 0, worldY: 0, floorDepth: 0.35, baseShadowR: 46 },
-          { id: 'blue', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 32, worldX: 0, worldY: 0, floorDepth: 0.5, baseShadowR: 42 },
-          { id: 'yellow', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 32, worldX: 0, worldY: 0, floorDepth: 0.58, baseShadowR: 40 },
-          { id: 'wood', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 28, worldX: 0, worldY: 0, floorDepth: 0.68, baseShadowR: 34 },
-          { id: 'crane', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 30, worldX: 0, worldY: 0, floorDepth: 0.86, baseShadowR: 29 },
-          { id: 'cat', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 28, worldX: 0, worldY: 0, floorDepth: 0.8, baseShadowR: 30 }
+          { id: 'red', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 35, worldX: 0, worldY: 0, floorDepth: 0.35, baseShadowR: 46, scaleGlow: 0 },
+          { id: 'blue', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 33, worldX: 0, worldY: 0, floorDepth: 0.5, baseShadowR: 42, scaleGlow: 0 },
+          { id: 'yellow', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 33, worldX: 0, worldY: 0, floorDepth: 0.58, baseShadowR: 40, scaleGlow: 0 },
+          { id: 'wood', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 29, worldX: 0, worldY: 0, floorDepth: 0.68, baseShadowR: 34, scaleGlow: 0 },
+          { id: 'crane', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 31, worldX: 0, worldY: 0, floorDepth: 0.86, baseShadowR: 29, scaleGlow: 0 },
+          { id: 'cat', sway: 0, swayV: 0, spin: 0, spinV: 0, hitR: 29, worldX: 0, worldY: 0, floorDepth: 0.8, baseShadowR: 30, scaleGlow: 0 }
         ];
 
         const windWisps = [];
+        const purrNotes = [];
         let vw = 0;
         let vh = 0;
         let dpr = 1;
@@ -533,10 +598,7 @@
         let lastTs = 0;
         let reducedMotion = reducedMotionMedia.matches;
 
-        // Viewport transform mapping design coordinates to responsive screen coordinates
-        // Bounding box in design units (origin = Level 1 pivot):
-        // x spans roughly [-185, +415] => center = +115, width = 600
-        // y spans roughly [0, +395]
+        // Responsive design space mapping
         const DESIGN_CENTER_X = 115;
         const DESIGN_WIDTH = 620;
         const DESIGN_HEIGHT = 435;
@@ -581,7 +643,6 @@
           return { x: lx * c - ly * s, y: lx * s + ly * c };
         }
 
-        // Solve exact 2D positions of all beams and pieces in design space
         function solveKinematics() {
           const b1 = beams[0];
           const b2 = beams[1];
@@ -594,7 +655,6 @@
           const j1L = { x: p1.x + b1L.x, y: p1.y + b1L.y };
           const j1R = { x: p1.x + b1R.x, y: p1.y + b1R.y };
 
-          // Piece 0: Red organic disc on Level 1 left
           const dropRed = 52;
           const redAngle = b1.angle * 0.25 + pieces[0].sway;
           const redAnchor = {
@@ -602,7 +662,6 @@
             y: j1L.y + Math.cos(redAngle) * dropRed
           };
 
-          // Level 2 pivot hanging from Level 1 right
           const drop12 = 76;
           const wire12Angle = b1.angle * 0.16 + b2.angle * 0.12;
           const p2 = {
@@ -614,7 +673,6 @@
           const j2L = { x: p2.x + b2L.x, y: p2.y + b2L.y };
           const j2R = { x: p2.x + b2R.x, y: p2.y + b2R.y };
 
-          // Piece 1: Blue leaf on Level 2 left
           const dropBlue = 54;
           const blueAngle = b2.angle * 0.25 + pieces[1].sway;
           const blueAnchor = {
@@ -622,7 +680,6 @@
             y: j2L.y + Math.cos(blueAngle) * dropBlue
           };
 
-          // Level 3 pivot hanging from Level 2 right
           const drop23 = 96;
           const wire23Angle = b2.angle * 0.16 + b3.angle * 0.12;
           const p3 = {
@@ -630,7 +687,6 @@
             y: j2R.y + Math.cos(wire23Angle) * drop23
           };
 
-          // Piece 2: Yellow crescent moon suspended from Level 2 right eyelet (floating just above Level 3 pivot)
           const dropMoon = 56;
           const moonAngle = b2.angle * 0.2 + pieces[2].sway;
           const moonAnchor = {
@@ -643,7 +699,6 @@
           const j3L = { x: p3.x + b3L.x, y: p3.y + b3L.y };
           const j3R = { x: p3.x + b3R.x, y: p3.y + b3R.y };
 
-          // Piece 3: Wood planet on Level 3 left
           const dropWood = 58;
           const woodAngle = b3.angle * 0.25 + pieces[3].sway;
           const woodAnchor = {
@@ -651,7 +706,6 @@
             y: j3L.y + Math.cos(woodAngle) * dropWood
           };
 
-          // Level 4 pivot hanging from Level 3 right
           const drop34 = 78;
           const wire34Angle = b3.angle * 0.16 + b4.angle * 0.12;
           const p4 = {
@@ -663,7 +717,6 @@
           const j4L = { x: p4.x + b4L.x, y: p4.y + b4L.y };
           const j4R = { x: p4.x + b4R.x, y: p4.y + b4R.y };
 
-          // Piece 4: Origami crane on Level 4 left
           const dropCrane = 64;
           const craneAngle = b4.angle * 0.25 + pieces[4].sway;
           const craneAnchor = {
@@ -671,13 +724,11 @@
             y: j4L.y + Math.cos(craneAngle) * dropCrane
           };
 
-          // Piece 5: Sleeping cat perched on Level 4 right arm (around 48% along right arm)
           const catLocalX = b4.rightX * 0.5;
           const catLocalY = b4.sag * 0.28;
           const catRel = rotatePoint(catLocalX, catLocalY, b4.angle);
           const catAnchor = { x: p4.x + catRel.x, y: p4.y + catRel.y };
 
-          // Store screen-space coordinates for hit-testing & floor shadows
           const anchors = [redAnchor, blueAnchor, moonAnchor, woodAnchor, craneAnchor, catAnchor];
           for (let i = 0; i < pieces.length; i++) {
             pieces[i].worldX = originX + anchors[i].x * viewScale;
@@ -704,20 +755,8 @@
         }
 
         function drawBeam(pivot, leftEnd, rightEnd, angle, pal) {
-          // Compute quadratic control point slightly above chord so the beam arches cleanly
-          const midX = (leftEnd.x + rightEnd.x) * 0.5;
-          const midY = (leftEnd.y + rightEnd.y) * 0.5;
-          const perp = rotatePoint(0, -18, angle);
-          const ctrlX = pivot.x * 0.65 + (midX + perp.x) * 0.35;
-          const ctrlY = pivot.y * 0.65 + (midY + perp.y) * 0.35;
-
           ctx.beginPath();
           ctx.moveTo(leftEnd.x, leftEnd.y);
-          ctx.quadraticCurveTo(pivot.x, pivot.y - Math.cos(angle) * 14, rightEnd.x, rightEnd.y);
-          // Actually pass right through pivot by splitting left->pivot and pivot->right curves:
-          ctx.beginPath();
-          ctx.moveTo(leftEnd.x, leftEnd.y);
-          const cL = rotatePoint((leftEnd.x - pivot.x) * 0.5, -6, 0);
           ctx.quadraticCurveTo(
             (leftEnd.x + pivot.x) * 0.5 + Math.sin(angle) * 4,
             (leftEnd.y + pivot.y) * 0.5 - Math.cos(angle) * 7,
@@ -731,7 +770,7 @@
             rightEnd.y
           );
           ctx.strokeStyle = pal.wire;
-          ctx.lineWidth = 1.35;
+          ctx.lineWidth = 1.3;
           ctx.lineCap = 'round';
           ctx.stroke();
 
@@ -740,14 +779,26 @@
           drawEyelet(pivot.x, pivot.y, pal);
         }
 
-        function drawRedDisc(x, y, tilt, spin, pal) {
+        function drawHoverHalo(glow, r, pal) {
+          if (glow <= 0.01) return;
+          ctx.save();
+          ctx.globalAlpha = glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, r + 6, 0, Math.PI * 2);
+          ctx.fillStyle = pal.hoverGlow;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawRedDisc(x, y, tilt, spin, glow, pal) {
           ctx.save();
           ctx.translate(x, y);
+          drawHoverHalo(glow, 24, pal);
           ctx.rotate(tilt);
-          const sx = 0.85 + 0.15 * Math.cos(spin);
-          ctx.scale(sx, 1);
+          const s = 1 + glow * 0.045;
+          const sx = (0.85 + 0.15 * Math.cos(spin)) * s;
+          ctx.scale(sx, s);
 
-          // Slightly organic hand-cut Calder disc
           ctx.beginPath();
           ctx.moveTo(0, -24);
           ctx.bezierCurveTo(16, -24, 25, -13, 24.5, 1);
@@ -756,28 +807,31 @@
           ctx.bezierCurveTo(-24, -16, -14, -24, 0, -24);
           ctx.closePath();
 
-          ctx.fillStyle = pal.red;
+          const grad = ctx.createRadialGradient(-7, -8, 2, 0, 0, 28);
+          grad.addColorStop(0, pal.redA);
+          grad.addColorStop(1, pal.redB);
+          ctx.fillStyle = grad;
           ctx.fill();
-          ctx.lineWidth = 1.1;
+          ctx.lineWidth = 1.05;
           ctx.strokeStyle = pal.redEdge;
           ctx.stroke();
 
-          // Tiny wire hole
           ctx.beginPath();
-          ctx.arc(0, -18.5, 1.4, 0, Math.PI * 2);
+          ctx.arc(0, -18.5, 1.35, 0, Math.PI * 2);
           ctx.fillStyle = pal.redEdge;
           ctx.fill();
           ctx.restore();
         }
 
-        function drawBlueLeaf(x, y, tilt, spin, pal) {
+        function drawBlueLeaf(x, y, tilt, spin, glow, pal) {
           ctx.save();
           ctx.translate(x, y);
+          drawHoverHalo(glow, 22, pal);
           ctx.rotate(tilt);
-          const sx = 0.78 + 0.22 * Math.cos(spin);
-          ctx.scale(sx, 1);
+          const s = 1 + glow * 0.045;
+          const sx = (0.78 + 0.22 * Math.cos(spin)) * s;
+          ctx.scale(sx, s);
 
-          // Curved Calder boomerang / leaf cutout
           ctx.beginPath();
           ctx.moveTo(4, -20);
           ctx.bezierCurveTo(18, -22, 22, -10, 12, 3);
@@ -786,22 +840,36 @@
           ctx.bezierCurveTo(-6, -12, -3, -18, 4, -20);
           ctx.closePath();
 
-          ctx.fillStyle = pal.blue;
+          const grad = ctx.createLinearGradient(-14, -16, 14, 22);
+          grad.addColorStop(0, pal.blueA);
+          grad.addColorStop(1, pal.blueB);
+          ctx.fillStyle = grad;
           ctx.fill();
-          ctx.lineWidth = 1.1;
+          ctx.lineWidth = 1.05;
           ctx.strokeStyle = pal.blueEdge;
           ctx.stroke();
           ctx.restore();
         }
 
-        function drawYellowMoon(x, y, tilt, spin, pal) {
+        function drawYellowMoon(x, y, tilt, spin, glow, pal) {
           ctx.save();
           ctx.translate(x, y);
-          ctx.rotate(tilt);
-          const sx = 0.85 + 0.15 * Math.cos(spin);
-          ctx.scale(sx, 1);
 
-          // Crescent moon cradled upward-left
+          // Soft ambient moonlight / sunlit ochre halo
+          const aura = ctx.createRadialGradient(0, 2, 6, 0, 2, 40);
+          aura.addColorStop(0, pal.moonGlow);
+          aura.addColorStop(1, 'transparent');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(0, 2, 40, 0, Math.PI * 2);
+          ctx.fill();
+
+          drawHoverHalo(glow, 24, pal);
+          ctx.rotate(tilt);
+          const s = 1 + glow * 0.045;
+          const sx = (0.85 + 0.15 * Math.cos(spin)) * s;
+          ctx.scale(sx, s);
+
           ctx.beginPath();
           ctx.moveTo(5, -24);
           ctx.bezierCurveTo(22, -14, 24, 10, 8, 22);
@@ -810,66 +878,77 @@
           ctx.bezierCurveTo(10, -9, 9, -17, 5, -24);
           ctx.closePath();
 
-          ctx.fillStyle = pal.yellow;
+          const grad = ctx.createLinearGradient(-18, -18, 18, 22);
+          grad.addColorStop(0, pal.yellowA);
+          grad.addColorStop(1, pal.yellowB);
+          ctx.fillStyle = grad;
           ctx.fill();
-          ctx.lineWidth = 1.1;
+          ctx.lineWidth = 1.05;
           ctx.strokeStyle = pal.yellowEdge;
           ctx.stroke();
           ctx.restore();
         }
 
-        function drawWoodPlanet(x, y, tilt, pal) {
+        function drawWoodPlanet(x, y, tilt, glow, pal) {
           ctx.save();
           ctx.translate(x, y);
+          drawHoverHalo(glow, 20, pal);
           ctx.rotate(tilt);
+          const s = 1 + glow * 0.045;
+          ctx.scale(s, s);
           const r = 18.5;
 
+          const grad = ctx.createRadialGradient(-5, -6, 2, 0, 0, r * 1.15);
+          grad.addColorStop(0, pal.woodA);
+          grad.addColorStop(1, pal.woodB);
           ctx.beginPath();
           ctx.arc(0, 0, r, 0, Math.PI * 2);
-          ctx.fillStyle = pal.wood;
+          ctx.fillStyle = grad;
           ctx.fill();
 
           ctx.save();
           ctx.clip();
-          // Subtle wood / planetary stripes
           ctx.fillStyle = pal.woodLight;
-          ctx.fillRect(-r, -13, r * 2, 3.2);
-          ctx.fillRect(-r, -1.5, r * 2, 2.6);
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(-r, -13, r * 2, 3.0);
+          ctx.fillRect(-r, -1.5, r * 2, 2.5);
 
           ctx.fillStyle = pal.woodStripe;
+          ctx.globalAlpha = 0.45;
           ctx.fillRect(-r, -7, r * 2, 2.4);
-          ctx.fillRect(-r, 4.5, r * 2, 3.5);
+          ctx.fillRect(-r, 4.5, r * 2, 3.4);
           ctx.fillRect(-r, 11.5, r * 2, 4);
 
-          // Soft lower-right shading
+          ctx.globalAlpha = 1;
           const shade = ctx.createRadialGradient(-5, -6, 3, 0, 0, r * 1.2);
-          shade.addColorStop(0, 'rgba(255,255,255,0.14)');
+          shade.addColorStop(0, 'rgba(255,255,255,0.16)');
           shade.addColorStop(0.65, 'rgba(0,0,0,0)');
-          shade.addColorStop(1, 'rgba(0,0,0,0.16)');
+          shade.addColorStop(1, 'rgba(0,0,0,0.2)');
           ctx.fillStyle = shade;
           ctx.fillRect(-r, -r, r * 2, r * 2);
           ctx.restore();
 
           ctx.beginPath();
           ctx.arc(0, 0, r, 0, Math.PI * 2);
-          ctx.lineWidth = 1.05;
+          ctx.lineWidth = 1.0;
           ctx.strokeStyle = pal.woodEdge;
           ctx.stroke();
           ctx.restore();
         }
 
-        function drawOrigamiCrane(x, y, tilt, spin, pal) {
+        function drawOrigamiCrane(x, y, tilt, spin, glow, pal) {
           ctx.save();
           ctx.translate(x, y);
+          drawHoverHalo(glow, 22, pal);
           ctx.rotate(tilt);
-          const sx = 0.88 + 0.12 * Math.cos(spin);
-          ctx.scale(sx, 1);
+          const s = 1 + glow * 0.045;
+          const sx = (0.88 + 0.12 * Math.cos(spin)) * s;
+          ctx.scale(sx, s);
 
           ctx.lineJoin = 'round';
           ctx.lineWidth = 0.95;
           ctx.strokeStyle = pal.craneEdge;
 
-          // Back wing
           ctx.beginPath();
           ctx.moveTo(-2, -2);
           ctx.lineTo(13, -15);
@@ -879,7 +958,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Tail
           ctx.beginPath();
           ctx.moveTo(4, 3);
           ctx.lineTo(18, -8);
@@ -889,7 +967,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Neck & Head (facing left)
           ctx.beginPath();
           ctx.moveTo(-5, 3);
           ctx.lineTo(-17, -6);
@@ -901,7 +978,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Main body
           ctx.beginPath();
           ctx.moveTo(-9, 8);
           ctx.lineTo(-2, -2);
@@ -912,7 +988,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Front wing
           ctx.beginPath();
           ctx.moveTo(-4, 2);
           ctx.lineTo(2, -16);
@@ -925,41 +1000,43 @@
           ctx.restore();
         }
 
-        function drawSleepingCat(x, y, beamAngle, pal) {
+        function drawSleepingCat(x, y, beamAngle, glow, pal) {
           ctx.save();
           ctx.translate(x, y);
+          drawHoverHalo(glow, 18, pal);
           ctx.rotate(beamAngle);
+          const s = 1 + glow * 0.045;
+          ctx.scale(s, s);
 
           ctx.lineWidth = 1.05;
           ctx.strokeStyle = pal.catEdge;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
 
-          // Curled sleeping cat body resting on beam
           ctx.beginPath();
           ctx.moveTo(-14, 0);
           ctx.bezierCurveTo(-15, -10, -4, -14, 5, -12);
           ctx.bezierCurveTo(14, -10, 17, -3, 14, 1);
           ctx.bezierCurveTo(10, 3, -9, 3, -14, 0);
           ctx.closePath();
-          ctx.fillStyle = pal.catBody;
+          const grad = ctx.createLinearGradient(0, -13, 0, 3);
+          grad.addColorStop(0, pal.catBody);
+          grad.addColorStop(1, pal.catBelly);
+          ctx.fillStyle = grad;
           ctx.fill();
           ctx.stroke();
 
-          // Subtle curled tail along bottom right
           ctx.beginPath();
           ctx.moveTo(11, 0.5);
           ctx.bezierCurveTo(15, 1.5, 16, -3, 11, -4.5);
           ctx.stroke();
 
-          // Head & ears on left
           ctx.beginPath();
           ctx.arc(-8, -6.5, 6.2, 0, Math.PI * 2);
           ctx.fillStyle = pal.catBody;
           ctx.fill();
           ctx.stroke();
 
-          // Left ear
           ctx.beginPath();
           ctx.moveTo(-12.5, -10.5);
           ctx.lineTo(-12, -16);
@@ -969,7 +1046,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Right ear
           ctx.beginPath();
           ctx.moveTo(-6.5, -12);
           ctx.lineTo(-4, -16.2);
@@ -979,7 +1055,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Tiny closed sleeping eyes
           ctx.beginPath();
           ctx.arc(-9.8, -6.5, 1.6, 0.15, Math.PI - 0.15);
           ctx.stroke();
@@ -994,11 +1069,21 @@
           const pal = getPalette();
           const k = solveKinematics();
 
-          // Background
-          ctx.fillStyle = pal.bg;
+          // Soft atmospheric gallery gradient background
+          const bgGrad = ctx.createRadialGradient(
+            vw * 0.5,
+            vh * 0.42,
+            Math.min(vw, vh) * 0.08,
+            vw * 0.5,
+            vh * 0.5,
+            Math.max(vw, vh) * 0.85
+          );
+          bgGrad.addColorStop(0, pal.bgCenter);
+          bgGrad.addColorStop(1, pal.bgEdge);
+          ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, vw, vh);
 
-          // Floor shadows (in screen coordinates directly underneath each piece)
+          // Floor shadows directly beneath each piece
           for (let i = 0; i < pieces.length; i++) {
             const pc = pieces[i];
             const rx = pc.baseShadowR * viewScale;
@@ -1019,7 +1104,7 @@
             ctx.restore();
           }
 
-          // Wind gusts (subtle drifting wisps)
+          // Wind wisps
           for (let i = 0; i < windWisps.length; i++) {
             const w = windWisps[i];
             const p = w.age / w.maxAge;
@@ -1027,7 +1112,7 @@
             ctx.save();
             ctx.globalAlpha = alpha;
             ctx.strokeStyle = pal.wind;
-            ctx.lineWidth = 1.2;
+            ctx.lineWidth = 1.25;
             ctx.lineCap = 'round';
             ctx.beginPath();
             ctx.moveTo(w.x, w.y);
@@ -1036,22 +1121,21 @@
             ctx.restore();
           }
 
-          // Draw ceiling wire from screen top y=0 down to Level 1 pivot
+          // Ceiling wire
           ctx.beginPath();
           ctx.moveTo(originX + k.p1.x * viewScale, 0);
           ctx.lineTo(originX + k.p1.x * viewScale, originY + k.p1.y * viewScale);
           ctx.strokeStyle = pal.wire;
-          ctx.lineWidth = 1.35 * Math.max(0.85, Math.min(1.1, viewScale));
+          ctx.lineWidth = 1.3 * Math.max(0.85, Math.min(1.1, viewScale));
           ctx.stroke();
 
-          // Draw the 4-tier Calder mobile inside scaled design transform
+          // 4-tier kinetic mobile
           ctx.save();
           ctx.translate(originX, originY);
           ctx.scale(viewScale, viewScale);
 
-          // Connecting vertical wires
           ctx.strokeStyle = pal.wire;
-          ctx.lineWidth = 1.35;
+          ctx.lineWidth = 1.3;
           ctx.lineCap = 'round';
 
           const dropLines = [
@@ -1072,44 +1156,65 @@
             ctx.stroke();
           }
 
-          // Draw beams
           drawBeam(k.p1, k.j1L, k.j1R, beams[0].angle, pal);
           drawBeam(k.p2, k.j2L, k.j2R, beams[1].angle, pal);
           drawBeam(k.p3, k.j3L, k.j3R, beams[2].angle, pal);
           drawBeam(k.p4, k.j4L, k.j4R, beams[3].angle, pal);
 
-          // Draw pieces
-          drawRedDisc(k.redAnchor.x, k.redAnchor.y, pieces[0].sway * 0.7 + beams[0].angle * 0.4, pieces[0].spin, pal);
-          drawBlueLeaf(k.blueAnchor.x, k.blueAnchor.y, pieces[1].sway * 0.8 + beams[1].angle * 0.5, pieces[1].spin, pal);
-          drawYellowMoon(k.moonAnchor.x, k.moonAnchor.y, pieces[2].sway * 0.9 + beams[1].angle * 0.4, pieces[2].spin, pal);
-          drawWoodPlanet(k.woodAnchor.x, k.woodAnchor.y, pieces[3].sway * 0.6 + beams[2].angle * 0.3, pal);
-          drawOrigamiCrane(k.craneAnchor.x, k.craneAnchor.y, pieces[4].sway * 0.7 + beams[3].angle * 0.5, pieces[4].spin, pal);
-          drawSleepingCat(k.catAnchor.x, k.catAnchor.y, beams[3].angle, pal);
+          drawRedDisc(k.redAnchor.x, k.redAnchor.y, pieces[0].sway * 0.7 + beams[0].angle * 0.4, pieces[0].spin, pieces[0].scaleGlow, pal);
+          drawBlueLeaf(k.blueAnchor.x, k.blueAnchor.y, pieces[1].sway * 0.8 + beams[1].angle * 0.5, pieces[1].spin, pieces[1].scaleGlow, pal);
+          drawYellowMoon(k.moonAnchor.x, k.moonAnchor.y, pieces[2].sway * 0.9 + beams[1].angle * 0.4, pieces[2].spin, pieces[2].scaleGlow, pal);
+          drawWoodPlanet(k.woodAnchor.x, k.woodAnchor.y, pieces[3].sway * 0.6 + beams[2].angle * 0.3, pieces[3].scaleGlow, pal);
+          drawOrigamiCrane(k.craneAnchor.x, k.craneAnchor.y, pieces[4].sway * 0.7 + beams[3].angle * 0.5, pieces[4].spin, pieces[4].scaleGlow, pal);
+          drawSleepingCat(k.catAnchor.x, k.catAnchor.y, beams[3].angle, pieces[5].scaleGlow, pal);
+
+          // Tiny gentle 'z' floating when sleeping cat is petted
+          for (let i = purrNotes.length - 1; i >= 0; i--) {
+            const z = purrNotes[i];
+            const p = z.age / z.maxAge;
+            ctx.save();
+            ctx.globalAlpha = Math.sin(p * Math.PI) * 0.65;
+            ctx.fillStyle = pal.catEdge;
+            ctx.font = 'italic 9px Georgia, serif';
+            ctx.fillText('z', k.catAnchor.x - 10 + z.dx, k.catAnchor.y - 18 - z.dy);
+            ctx.restore();
+          }
 
           ctx.restore();
 
-          // Subtle paper texture across entire viewport
+          // Paper texture across viewport
           if (pal.grain) {
             ctx.fillStyle = pal.grain;
             ctx.fillRect(0, 0, vw, vh);
           }
         }
 
-        // Interaction: Drag pieces or click empty space to blow wind
+        // Interaction state: direct spring-tether drag + swipe breeze + tap wind + keyboard
         let dragTarget = null;
+        let hoverTarget = -1;
         let pointerDownPos = null;
+        let currentPointerPos = null;
         let lastPointerPos = null;
-        let hasDragged = false;
+        let pointerTravel = 0;
+
+        // Hierarchy map: which beams respond when piece i is pulled
+        const BEAM_CHAINS = [
+          [{ idx: 0, arm: -148 }],
+          [{ idx: 1, arm: -108 }, { idx: 0, arm: 112 }],
+          [{ idx: 1, arm: 132 }, { idx: 0, arm: 112 }],
+          [{ idx: 2, arm: -98 }, { idx: 1, arm: 132 }, { idx: 0, arm: 112 }],
+          [{ idx: 3, arm: -66 }, { idx: 2, arm: 92 }, { idx: 1, arm: 132 }, { idx: 0, arm: 112 }],
+          [{ idx: 3, arm: 33 }, { idx: 2, arm: 92 }, { idx: 1, arm: 132 }, { idx: 0, arm: 112 }]
+        ];
 
         function hitTestPiece(sx, sy) {
           let bestIdx = -1;
           let bestDist = Infinity;
+          const minTouchRadius = coarseQuery.matches ? 36 : 28;
           for (let i = 0; i < pieces.length; i++) {
             const pc = pieces[i];
-            const radius = Math.max(28, pc.hitR * Math.max(0.85, viewScale));
-            const dx = sx - pc.worldX;
-            const dy = sy - pc.worldY;
-            const dist = Math.hypot(dx, dy);
+            const radius = Math.max(minTouchRadius, pc.hitR * Math.max(0.85, viewScale));
+            const dist = Math.hypot(sx - pc.worldX, sy - pc.worldY);
             if (dist <= radius && dist < bestDist) {
               bestDist = dist;
               bestIdx = i;
@@ -1118,36 +1223,43 @@
           return bestIdx;
         }
 
-        function blowWind(sx, sy, dir = 1) {
-          const strength = 0.24 + Math.random() * 0.14;
+        function blowWind(sx, sy, dir = 1, power = 1) {
+          const strength = (0.22 + Math.random() * 0.12) * Math.min(1.8, Math.max(0.65, power));
           for (let i = 0; i < beams.length; i++) {
-            const phase = (i % 2 === 0 ? 1 : -0.65);
-            beams[i].omega += dir * strength * (0.7 + i * 0.18) * phase;
+            const phase = i % 2 === 0 ? 1 : -0.68;
+            beams[i].omega += dir * strength * (0.72 + i * 0.16) * phase;
           }
           for (let i = 0; i < pieces.length; i++) {
-            pieces[i].swayV += dir * (0.9 + Math.random() * 0.8);
-            pieces[i].spinV += dir * (1.2 + Math.random() * 1.4);
+            pieces[i].swayV += dir * (0.85 + Math.random() * 0.7) * Math.min(1.6, power);
+            pieces[i].spinV += dir * (1.1 + Math.random() * 1.2) * Math.min(1.6, power);
           }
 
-          // Spawn 3 translucent wind wisps near click/tap height
           for (let i = 0; i < 3; i++) {
             windWisps.push({
-              x: sx - 70 + (Math.random() - 0.5) * 80,
-              y: sy + (Math.random() - 0.5) * 70,
-              vx: dir * (190 + Math.random() * 120),
-              len: 65 + Math.random() * 75,
+              x: sx - dir * 50 + (Math.random() - 0.5) * 70,
+              y: sy + (Math.random() - 0.5) * 75,
+              vx: dir * (185 + Math.random() * 120) * Math.min(1.4, power),
+              len: 60 + Math.random() * 80,
               arc: (Math.random() - 0.5) * 18,
               age: 0,
               maxAge: 0.75 + Math.random() * 0.35
             });
           }
 
-          // Soft ambient chime
           if (!isMuted && performance.now() - lastChimeTime > 160) {
             lastChimeTime = performance.now();
             const base = Math.floor(Math.random() * PENTATONIC.length);
-            playChime(base, 0.04, 0);
-            playChime(base + 2, 0.025, 0.14);
+            playChime(base, 0.038, 0);
+            playChime(base + 2, 0.024, 0.14);
+          }
+        }
+
+        function petCat() {
+          purrNotes.push({ age: 0, maxAge: 1.5, dx: (Math.random() - 0.5) * 8, dy: 0 });
+          if (purrNotes.length > 4) purrNotes.shift();
+          if (!isMuted) {
+            playChime(1, 0.028, 0);
+            playChime(4, 0.02, 0.12);
           }
         }
 
@@ -1155,109 +1267,140 @@
           if (!isMuted) ensureAudio();
           const idx = hitTestPiece(e.clientX, e.clientY);
           pointerDownPos = { x: e.clientX, y: e.clientY };
+          currentPointerPos = { x: e.clientX, y: e.clientY };
           lastPointerPos = { x: e.clientX, y: e.clientY };
-          hasDragged = false;
+          pointerTravel = 0;
 
           if (idx !== -1) {
             dragTarget = idx;
+            hoverTarget = idx;
             canvas.setPointerCapture(e.pointerId);
             canvas.style.cursor = 'grabbing';
-            if (!isMuted) playChime(idx, 0.032, 0);
+            if (idx === 5) {
+              petCat();
+            } else if (!isMuted) {
+              playChime(idx, 0.03, 0);
+            }
           }
         });
 
         canvas.addEventListener('pointermove', (e) => {
           const sx = e.clientX;
           const sy = e.clientY;
+          currentPointerPos = { x: sx, y: sy };
 
-          if (dragTarget !== null && lastPointerPos) {
-            const dx = sx - lastPointerPos.x;
-            const dy = sy - lastPointerPos.y;
-            if (Math.hypot(sx - pointerDownPos.x, sy - pointerDownPos.y) > 4) {
-              hasDragged = true;
-            }
-            const forceX = dx / Math.max(160, 260 * viewScale);
-            const forceY = dy / Math.max(160, 260 * viewScale);
+          if (lastPointerPos) {
+            pointerTravel += Math.hypot(sx - lastPointerPos.x, sy - lastPointerPos.y);
+          }
 
-            // Propagate drag impulse into piece & parent beam hierarchy
-            const pc = pieces[dragTarget];
-            pc.swayV += forceX * 4.5;
-            pc.spinV += forceX * 3.8;
-
-            // Map piece index to affected beams
-            const beamMap = [
-              [0],
-              [1, 0],
-              [1, 0],
-              [2, 1, 0],
-              [3, 2, 1, 0],
-              [3, 2, 1, 0]
-            ][dragTarget];
-
-            for (let j = 0; j < beamMap.length; j++) {
-              const bIdx = beamMap[j];
-              const weight = 1 / (1 + j * 0.8);
-              const sideSign = (dragTarget === 0 || dragTarget === 1 || dragTarget === 3 || dragTarget === 4) ? -1 : 1;
-              beams[bIdx].omega += (forceX * 2.1 + forceY * sideSign * 1.9) * weight;
-            }
-
+          if (dragTarget !== null) {
             lastPointerPos = { x: sx, y: sy };
             return;
           }
 
-          // Hover cursor feedback + subtle breeze when moving mouse over pieces
-          const hoverIdx = hitTestPiece(sx, sy);
-          canvas.style.cursor = hoverIdx !== -1 ? 'grab' : 'default';
-          if (lastPointerPos) {
+          // Hover cursor feedback + soft stir if pointer passes briskly across a piece
+          hoverTarget = hitTestPiece(sx, sy);
+          canvas.style.cursor = hoverTarget !== -1 ? 'grab' : 'default';
+          if (lastPointerPos && hoverTarget !== -1) {
             const moveDx = sx - lastPointerPos.x;
-            if (hoverIdx !== -1 && Math.abs(moveDx) > 2) {
-              pieces[hoverIdx].swayV += (moveDx * 0.008);
+            if (Math.abs(moveDx) > 2.5) {
+              pieces[hoverTarget].swayV += Math.max(-0.22, Math.min(0.22, moveDx * 0.008));
             }
           }
           lastPointerPos = { x: sx, y: sy };
         });
 
         function endPointer(e) {
-          if (dragTarget === null && pointerDownPos && !hasDragged) {
-            const dir = e.clientX < vw * 0.5 ? 1 : -1;
-            blowWind(e.clientX, e.clientY, dir);
+          if (dragTarget === null && pointerDownPos) {
+            if (pointerTravel > 18) {
+              // Swipe across air -> directional breeze matching swipe vector!
+              const dx = e.clientX - pointerDownPos.x;
+              const dir = dx >= 0 ? 1 : -1;
+              const power = Math.min(1.6, Math.max(0.75, Math.abs(dx) / 140));
+              blowWind(e.clientX, e.clientY, dir, power);
+            } else {
+              // Quick tap/click -> gentle breeze toward center
+              const dir = e.clientX < vw * 0.5 ? 1 : -1;
+              blowWind(e.clientX, e.clientY, dir, 1);
+            }
           }
           if (dragTarget !== null) {
             try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
           }
           dragTarget = null;
           pointerDownPos = null;
-          canvas.style.cursor = hitTestPiece(e.clientX, e.clientY) !== -1 ? 'grab' : 'default';
+          currentPointerPos = null;
+          hoverTarget = hitTestPiece(e.clientX, e.clientY);
+          canvas.style.cursor = hoverTarget !== -1 ? 'grab' : 'default';
         }
 
         canvas.addEventListener('pointerup', endPointer);
         canvas.addEventListener('pointercancel', endPointer);
+        canvas.addEventListener('pointerleave', () => {
+          if (dragTarget === null) hoverTarget = -1;
+        });
 
-        // Physics simulation step
+        // Keyboard accessibility: Space/Enter/Arrows blow gentle breeze
+        canvas.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (!isMuted) ensureAudio();
+            const dir = e.key === 'ArrowLeft' ? -1 : (e.key === 'ArrowRight' ? 1 : (Math.random() > 0.5 ? 1 : -1));
+            blowWind(vw * 0.5 - dir * 120, vh * 0.42, dir, 1);
+          }
+        });
+
+        // Physics simulation with continuous spring-tether during piece drag
         function stepPhysics(dt) {
           const ambient = reducedMotion ? 0 : (
-            Math.sin(time * 0.55) * 0.022 +
-            Math.sin(time * 1.15 + 1.4) * 0.014
+            Math.sin(time * 0.52) * 0.021 +
+            Math.sin(time * 1.12 + 1.4) * 0.013
           );
+
+          // Apply direct spring-tether pull when dragging a piece
+          if (dragTarget !== null && currentPointerPos) {
+            const pc = pieces[dragTarget];
+            const pullX = (currentPointerPos.x - pc.worldX) / Math.max(120, 200 * viewScale);
+            const pullY = (currentPointerPos.y - pc.worldY) / Math.max(120, 200 * viewScale);
+
+            pc.swayV += Math.max(-2.5, Math.min(2.5, pullX * 18)) * dt;
+            pc.spinV += Math.max(-1.8, Math.min(1.8, pullX * 8)) * dt;
+
+            const chain = BEAM_CHAINS[dragTarget];
+            for (let j = 0; j < chain.length; j++) {
+              const link = chain[j];
+              const weight = 1 / (1 + j * 0.75);
+              // Vertical pull rotates beam proportional to arm sign
+              const armSign = link.arm < 0 ? -1 : 1;
+              const torque = (pullY * armSign * 8.5 + pullX * 3.5) * weight;
+              beams[link.idx].omega += torque * dt;
+            }
+          }
 
           for (let i = 0; i < beams.length; i++) {
             const b = beams[i];
-            const childCoupling = i < beams.length - 1 ? beams[i + 1].angle * 0.45 : 0;
+            const childCoupling = i < beams.length - 1 ? beams[i + 1].angle * 0.42 : 0;
             const windFactor = ambient * (0.8 + i * 0.25) * (i % 2 === 0 ? 1 : -0.8);
-            const acc = -b.stiffness * (b.angle - b.rest) - b.damping * b.omega + windFactor + childCoupling;
+            const extraDamp = dragTarget !== null ? 2.4 : 0;
+            const acc = -b.stiffness * (b.angle - b.rest) - (b.damping + extraDamp) * b.omega + windFactor + childCoupling;
             b.omega += acc * dt;
-            b.angle = Math.max(-0.55, Math.min(0.55, b.angle + b.omega * dt));
+            b.angle = Math.max(-0.52, Math.min(0.52, b.angle + b.omega * dt));
           }
 
           for (let i = 0; i < pieces.length; i++) {
             const pc = pieces[i];
-            const gust = reducedMotion ? 0 : Math.sin(time * 0.9 + i * 1.3) * 0.06;
-            const accSway = -9.5 * pc.sway - 2.1 * pc.swayV + gust;
+            const gust = reducedMotion ? 0 : Math.sin(time * 0.88 + i * 1.3) * 0.055;
+            const extraDamp = dragTarget === i ? 3.2 : 0;
+            const accSway = -9.5 * pc.sway - (2.1 + extraDamp) * pc.swayV + gust;
             pc.swayV += accSway * dt;
-            pc.sway = Math.max(-0.7, Math.min(0.7, pc.sway + pc.swayV * dt));
+            pc.sway = Math.max(-0.68, Math.min(0.68, pc.sway + pc.swayV * dt));
 
-            pc.spinV += (-1.2 * pc.spinV - 0.6 * Math.sin(pc.spin)) * dt;
+            pc.spinV += (-1.25 * pc.spinV - 0.6 * Math.sin(pc.spin)) * dt;
             pc.spin += pc.spinV * dt;
+
+            // Smooth hover/active glow interpolation
+            const targetGlow = (dragTarget === i || hoverTarget === i) ? 1 : 0;
+            pc.scaleGlow += (targetGlow - pc.scaleGlow) * Math.min(1, dt * 12);
           }
 
           for (let i = windWisps.length - 1; i >= 0; i--) {
@@ -1265,6 +1408,14 @@
             w.age += dt;
             w.x += w.vx * dt;
             if (w.age >= w.maxAge) windWisps.splice(i, 1);
+          }
+
+          for (let i = purrNotes.length - 1; i >= 0; i--) {
+            const z = purrNotes[i];
+            z.age += dt;
+            z.dy += dt * 14;
+            z.dx += Math.sin(z.age * 5) * dt * 5;
+            if (z.age >= z.maxAge) purrNotes.splice(i, 1);
           }
         }
 
